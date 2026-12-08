@@ -98,6 +98,16 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 .word{color:var(--gold2)}.v{filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .mascot svg,.ch svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.g2row{display:flex;justify-content:center;gap:14px;margin:16px 0;min-height:90px}
+.g2row .v{width:84px;height:84px;font-size:58px}
+.bins{display:flex;gap:14px;margin-top:150px}
+.bin{flex:1;border-radius:28px;padding:16px 4px;text-align:center;font-size:48px;background:var(--glass);border:2px dashed var(--gold)}
+.bin small{display:block;font-size:16px;color:var(--gold2)}
+.drag{position:absolute;left:50%;margin-left:-45px;width:90px;height:90px;font-size:62px;display:flex;align-items:center;justify-content:center;touch-action:none;z-index:5}
+.pal{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sw{width:50px;height:50px;border-radius:50%;border:3px solid rgba(255,255,255,.5)}.sw.sel{outline:4px solid var(--gold2)}
+.house{width:100%;max-width:300px;display:block;margin:6px auto}.house .pt{stroke:#fff;stroke-width:3;fill:rgba(255,255,255,.12)}
+.flip{font-size:40px}
 </style>
 </head>
 <body>
@@ -115,6 +125,10 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
     <div class="card big" onclick="showScreen('games')">
       <span class="ico">🎮</span>
       <div><b>O'yin o'ynaymiz</b><small>Ranglar, hayvonlar, mevalar, sanash</small></div>
+    </div>
+    <div class="card big" style="background:linear-gradient(135deg,rgba(76,201,138,.4),rgba(139,124,255,.3))" onclick="showScreen('more')">
+      <span class="ico">🧩</span>
+      <div><b>Yana o'yinlar</b><small>Xotira, rangli uy, tovushlar, sudrab qo'yish</small></div>
     </div>
   </div>
 </div>
@@ -142,9 +156,25 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 <div id="screen-game" class="screen">
   <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div class="dots" id="dots"></div><div class="mascot" id="mascot" data-ch="bunny"></div></div>
   <div class="page-content" style="padding-top:8px">
-    <div class="prompt"><div class="things" id="things"></div><div class="q" id="q"></div><button class="say" onclick="say(question())">🔊</button></div>
+    <div class="prompt"><div class="things" id="things"></div><div class="q" id="q" onclick="say(question())" style="cursor:pointer"></div><button class="say" onclick="say(question())">🔊</button></div>
     <div class="opts" id="opts"></div>
-    <div class="word" id="word"></div>
+    <div class="word" id="word" onclick="if(target)say(cat.count?target.ru:target.ru)" style="cursor:pointer"></div>
+  </div>
+</div>
+
+<!-- YANA O'YINLAR -->
+<div id="screen-more" class="screen">
+  <button class="back-btn" onclick="goBack()">‹ Orqaga</button>
+  <div class="page-content">
+    <div class="title">🧩 Yana o'yinlar</div>
+    <div class="grid" id="moreGrid"></div>
+  </div>
+</div>
+<div id="screen-g2" class="screen">
+  <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div class="dots" id="g2dots"></div><div class="mascot" id="g2m" data-ch="bunny"></div></div>
+  <div class="page-content" style="padding-top:8px">
+    <div class="prompt"><div class="q" id="g2q" onclick="say(g2say)" style="cursor:pointer"></div><button class="say" onclick="say(g2say)">🔊</button></div>
+    <div id="g2"></div>
   </div>
 </div>
 
@@ -179,10 +209,11 @@ try { tg && tg.ready(); tg && tg.expand(); } catch(e) {}
 // ---------- Admin kuzatuvi (kim kirdi / kim chiqdi) ----------
 // DIQQAT: bu YANGI bot bo'lsin (BotFather'da "Mitti tabassumlar" uchun alohida bot oching).
 // Musiqashunos botining tokenini bu yerga qo'ymang.
-var BOT_TOKEN = 'YANGI_BOT_TOKENINI_SHU_YERGA';
-var ADMIN_ID  = '5060424574';
+// Xabarlar bot tokenisiz yuboriladi: token faqat Google Apps Script ichida saqlanadi.
+// Apps Script Web App havolasini shu yerga qo'ying (qo'llanmaga qarang).
+var RELAY_URL = 'https://script.google.com/macros/s/AKfycbzgCs0iVAq1VSGLA7-pGCLVHRdlHIuJ0fopOnSaEcsVG-tuu_gqWAyGyjGgwwTFw44D8A/exec';
 
-var currentUser = null, openedAt = Date.now(), exitSent = false;
+var currentUser = null, openedAt = Date.now(), exitSent = false, enterSent = false;
 
 function loadUser() {
   try {
@@ -190,38 +221,24 @@ function loadUser() {
     if (u && u.id) { currentUser = u; localStorage.setItem('mt_uid', String(u.id)); }
   } catch(e) {}
 }
-function userLines() {
-  var u = currentUser, t = '';
-  if (!u) return '⚠️ Telegram ID aniqlanmadi\n';
-  t += '🆔 ID: ' + u.id + '\n';
-  if (u.first_name) t += '📛 Ism: ' + u.first_name + (u.last_name ? ' ' + u.last_name : '') + '\n';
-  if (u.username) t += '🔗 Username: @' + u.username + '\n';
-  return t;
-}
-function tashkentNow() { return new Date().toLocaleString('uz-UZ', {timeZone: 'Asia/Tashkent'}); }
-function sendAdmin(text, keepalive, tries) {
-  if (!BOT_TOKEN || BOT_TOKEN.indexOf('YANGI_') === 0) return;
+function relay(type, dur) {
+  // Faqat Telegram ichida (initData bor) va havola qo'yilgan bo'lsa yuboriladi
+  if (!RELAY_URL || !tg || !tg.initData) return;
   try {
-    fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
-      method: 'POST', keepalive: !!keepalive,
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: ADMIN_ID, text: text})
-    }).then(function(r){ if (!r.ok && tries > 0) setTimeout(function(){ sendAdmin(text, keepalive, tries - 1); }, 1200); })
-      .catch(function(){ if (tries > 0) setTimeout(function(){ sendAdmin(text, keepalive, tries - 1); }, 1200); });
+    fetch(RELAY_URL, {method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({type: type, initData: tg.initData, dur: dur || 0})});
   } catch(e) {}
 }
-function notifyEnter() {
-  sendAdmin('🟢 Kirdi\n📅 ' + tashkentNow() + '\n\n' + userLines(), false, 2);
-}
+function notifyEnter() { if (enterSent) return; enterSent = true; relay('enter'); }
 function notifyExit() {
   if (exitSent) return; exitSent = true;
-  var min = Math.max(1, Math.round((Date.now() - openedAt) / 60000));
-  sendAdmin('🔴 Chiqdi\n📅 ' + tashkentNow() + '\n⏱ Ichida bo\'lgan vaqt: ~' + min + ' daq\n\n' + userLines(), true, 0);
+  relay('exit', Math.max(1, Math.round((Date.now() - openedAt) / 60000)));
 }
 window.addEventListener('pagehide', notifyExit);
 document.addEventListener('visibilitychange', function() {
   if (document.visibilityState === 'hidden') notifyExit();
-  else { exitSent = false; openedAt = Date.now(); }
+  else if (exitSent) { exitSent = false; openedAt = Date.now(); relay('enter'); }
 });
 // Telegram initData tayyor bo'lishini kutamiz
 setTimeout(function() { loadUser(); notifyEnter(); renderProfile(); }, 1500);
@@ -281,8 +298,42 @@ bear:'<svg viewBox="0 0 100 100"><circle cx="27" cy="28" r="11" fill="#b8794a"/>
 };
 document.querySelectorAll('[data-ch]').forEach(function(e){ e.innerHTML = CH[e.dataset.ch]; });
 
+var ruVoice = null, ttsAudio = new Audio(), sayId = 0;
+function pickVoice() {
+  try { ruVoice = speechSynthesis.getVoices().filter(function(x){ return /^ru/i.test(x.lang); })[0] || null; } catch(e) {}
+}
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch(e) {}
+// Birinchi bosishda ovoz kanallarini "uyg'otamiz" (Telegram/iOS/Android talabi)
+var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+function unlockTTS() {
+  try { ttsAudio.src = SILENT; ttsAudio.play().catch(function(){}); } catch(e) {}
+  try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e) {}
+}
+document.addEventListener('pointerdown', unlockTTS, {once: true});
+// Zaxira: internet orqali ruscha ovoz (telefonda ovoz o'rnatilmagan bo'lsa)
+function sayOnline(text) {
+  try {
+    ttsAudio.pause();
+    ttsAudio.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ru&q=' + encodeURIComponent(text);
+    ttsAudio.playbackRate = 0.9;
+    ttsAudio.play().catch(function(){});
+  } catch(e) {}
+}
 function say(text) {
-  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = 'ru-RU'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } catch(e) {}
+  var id = ++sayId;
+  var canNative = false;
+  try { canNative = !!(window.speechSynthesis && window.SpeechSynthesisUtterance && ruVoice); } catch(e) {}
+  if (!canNative) { sayOnline(text); return; }
+  try {
+    speechSynthesis.cancel(); ttsAudio.pause();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ru-RU'; u.voice = ruVoice; u.rate = 0.8; u.pitch = 1.15; u.volume = 1;
+    var started = false;
+    u.onstart = function(){ started = true; };
+    speechSynthesis.speak(u);
+    // 1.5 soniyada boshlanmasa — zaxira ovozga o'tamiz
+    setTimeout(function(){ if (!started && id === sayId) { try { speechSynthesis.cancel(); } catch(e) {} sayOnline(text); } }, 1500);
+  } catch(e) { sayOnline(text); }
 }
 function hap(t) { try { tg.HapticFeedback.notificationOccurred(t); } catch(e) {} }
 function shuffle(a) { return a.map(function(x){return [Math.random(), x];}).sort(function(p, q){return p[0] - q[0];}).map(function(x){return x[1];}); }
@@ -300,6 +351,13 @@ var CATS = [
  {id:'count', name:'Считаем', ic:'🔢', c:'#5b8def', count:true, items:[
   {ru:'один', n:1}, {ru:'два', n:2}, {ru:'три', n:3}, {ru:'четыре', n:4}, {ru:'пять', n:5}]}
 ];
+CATS.push(
+ {id:'family', name:'Семья', ic:'👨‍👩‍👧', c:'#ff8f5a', ask:function(i){return 'Где ' + i.ru + '?';}, items:[{ru:'мама',e:'👩'},{ru:'папа',e:'👨'},{ru:'бабушка',e:'👵'},{ru:'дедушка',e:'👴'},{ru:'малыш',e:'👶'},{ru:'девочка',e:'👧'}]},
+ {id:'body', name:'Тело', ic:'🙂', c:'#e56bff', ask:function(i){return 'Покажи ' + i.ru;}, items:[{ru:'нос',e:'👃'},{ru:'глаза',e:'👀'},{ru:'ухо',e:'👂'},{ru:'рот',e:'👄'},{ru:'рука',e:'✋'},{ru:'нога',e:'🦶'}]},
+ {id:'clothes', name:'Одежда', ic:'👕', c:'#5bb5ff', ask:function(i){return 'Где ' + i.ru + '?';}, items:[{ru:'футболка',e:'👕'},{ru:'платье',e:'👗'},{ru:'носки',e:'🧦'},{ru:'кепка',e:'🧢'},{ru:'перчатки',e:'🧤'},{ru:'кроссовки',e:'👟'}]},
+ {id:'transport', name:'Транспорт', ic:'🚗', c:'#f0b429', ask:function(i){return 'Где ' + i.ru + '?';}, items:[{ru:'машина',e:'🚗'},{ru:'автобус',e:'🚌'},{ru:'самолёт',e:'✈️'},{ru:'поезд',e:'🚂'},{ru:'лодка',e:'⛵'},{ru:'велосипед',e:'🚲'}]},
+ {id:'food', name:'Еда', ic:'🍞', c:'#c98a5a', ask:function(i){return 'Где ' + i.ru + '?';}, items:[{ru:'хлеб',e:'🍞'},{ru:'молоко',e:'🥛'},{ru:'сыр',e:'🧀'},{ru:'яйцо',e:'🥚'},{ru:'суп',e:'🍲'},{ru:'конфета',e:'🍬'}]}
+);
 var cat, round, score, target, locked, miss;
 
 function vis(it) {
@@ -311,7 +369,7 @@ document.getElementById('cats').innerHTML = CATS.map(function(c) {
 }).join('');
 document.getElementById('cats').addEventListener('click', function(e) {
   var b = e.target.closest('.cat'); if (!b) return;
-  cat = CATS.filter(function(c){return c.id === b.dataset.id;})[0];
+  curG2 = null; cat = CATS.filter(function(c){return c.id === b.dataset.id;})[0];
   document.getElementById('ctitle').textContent = cat.ic + ' ' + cat.name;
   document.getElementById('cards').innerHTML = cat.items.map(function(it, k) {
     return '<button class="tcard" data-k="' + k + '">' + vis(it) + '<span>' + it.ru + '</span></button>';
@@ -331,7 +389,7 @@ function mascot(cls) {
 function renderDots() {
   document.getElementById('dots').innerHTML = Array.from({length: ROUNDS}, function(_, i){ return '<div class="dot ' + (i < score ? 'on' : '') + '"></div>'; }).join('');
 }
-function startGame() { round = 0; score = 0; showScreen('game'); nextRound(); }
+function startGame() { if (curG2) { g2start(curG2); return; } round = 0; score = 0; showScreen('game'); nextRound(); }
 function nextRound() {
   if (round >= ROUNDS) {
     var st = score >= 7 ? 3 : score >= 4 ? 2 : 1;
@@ -361,6 +419,92 @@ function nextRound() {
   };
   setTimeout(function(){ say(question()); }, 250);
 }
+
+// ============================================================
+// YANA O'YINLAR: xotira, sudrab qo'yish, rangli uy, nima yo'q, tovushlar
+// ============================================================
+var curG2 = null, g2say = '', g2n = 0, g2score = 0, g2miss = false, g2tok = 0;
+var ANI = CATS[1].items, FRU = CATS[2].items, POOL = ANI.concat(FRU);
+var SND = {'кошка':'мяу','собака':'гав','корова':'му','лошадь':'иго-го','курица':'ко-ко-ко','утка':'кря-кря','мышка':'пи-пи'};
+var G2L = [
+ {id:'mem', ic:'🃏', nm:'Память', c:'#8b7cff', R:2},
+ {id:'sort', ic:'🧺', nm:'Разложи', c:'#4cc98a', R:5},
+ {id:'paint', ic:'🎨', nm:'Раскрась', c:'#ff6b95', R:2},
+ {id:'miss', ic:'🔍', nm:'Что пропало?', c:'#f0b429', R:5},
+ {id:'snd', ic:'🔊', nm:'Кто говорит?', c:'#5bb5ff', R:5}
+];
+document.getElementById('moreGrid').innerHTML = G2L.map(function(g){ return '<button class="cat" style="--c:' + g.c + '" data-g="' + g.id + '"><span class="ic">' + g.ic + '</span><span class="nm" style="font-size:17px">' + g.nm + '</span></button>'; }).join('');
+document.getElementById('moreGrid').addEventListener('click', function(e){ var b = e.target.closest('.cat'); if (b) g2start(b.dataset.g); });
+function g2cfg() { return G2L.filter(function(g){ return g.id === curG2; })[0]; }
+function g2ask(t) { g2say = t; document.getElementById('g2q').textContent = t; say(t); }
+function g2dots() { var R = g2cfg().R; document.getElementById('g2dots').innerHTML = Array.from({length: R}, function(_, i){ return '<div class="dot ' + (i < g2score ? 'on' : '') + '"></div>'; }).join(''); }
+function g2cheer(ok) { var m = document.getElementById('g2m'); m.classList.remove('cheer', 'oops'); void m.offsetWidth; m.classList.add(ok ? 'cheer' : 'oops'); hap(ok ? 'success' : 'error'); }
+function g2start(id) { curG2 = id; g2n = 0; g2score = 0; showScreen('g2'); g2next(); }
+function g2next() {
+  var R = g2cfg().R;
+  if (g2n >= R) { var st = g2score >= R ? 3 : g2score >= R / 2 ? 2 : 1; document.getElementById('endStars').textContent = '⭐'.repeat(st); showScreen('end'); say('Молодец!'); return; }
+  g2n++; g2miss = false; g2tok++; g2dots(); document.getElementById('g2').innerHTML = ''; G2G[curG2]();
+}
+function g2win(word) { if (!g2miss) g2score++; g2dots(); g2cheer(true); say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' ' + (word || '')); var t = g2tok; setTimeout(function(){ if (t === g2tok) g2next(); }, 2200); }
+function g2bad() { g2miss = true; g2cheer(false); say('Попробуй ещё!'); }
+function g2opts(list, target, word) {
+  var box = document.getElementById('g2'); box.innerHTML = '<div class="opts">' + list.map(function(it, k){ return '<button class="opt" data-k="' + k + '">' + vis(it) + '</button>'; }).join('') + '</div>';
+  box.firstChild.onclick = function(e){ var b = e.target.closest('.opt'); if (!b || b.classList.contains('bad') || b.classList.contains('good')) return;
+    if (list[b.dataset.k] === target) { b.classList.add('good'); g2win(word || target.ru); } else { b.classList.add('bad'); g2bad(); } };
+}
+var G2G = {
+ snd: function() {
+  var o = shuffle(ANI.filter(function(a){ return SND[a.ru]; })).slice(0, 3), t = o[Math.floor(Math.random() * 3)];
+  g2ask(SND[t.ru] + '! Кто это?'); g2opts(o, t);
+ },
+ miss: function() {
+  var tok = g2tok, sh = shuffle(POOL).slice(0, 5), show = sh.slice(0, 3), gone = show[Math.floor(Math.random() * 3)], box = document.getElementById('g2');
+  box.innerHTML = '<div class="g2row">' + show.map(vis).join('') + '</div>'; g2ask('Запомни!');
+  setTimeout(function(){ if (tok !== g2tok) return;
+    box.innerHTML = '<div class="g2row">' + show.map(function(it){ return it === gone ? '<div class="v">❓</div>' : vis(it); }).join('') + '</div><div id="g2o"></div>';
+    g2say = 'Что пропало?'; document.getElementById('g2q').textContent = g2say; say(g2say);
+    var list = shuffle([gone, sh[3], sh[4]]), o = document.getElementById('g2o');
+    o.innerHTML = '<div class="opts">' + list.map(function(it, k){ return '<button class="opt" data-k="' + k + '">' + vis(it) + '</button>'; }).join('') + '</div>';
+    o.firstChild.onclick = function(e){ var b = e.target.closest('.opt'); if (!b || b.classList.contains('bad')) return;
+      if (list[b.dataset.k] === gone) { b.classList.add('good'); g2win(gone.ru); } else { b.classList.add('bad'); g2bad(); } };
+  }, 3000);
+ },
+ mem: function() {
+  var pick = shuffle(POOL).slice(0, 3), cards = shuffle(pick.concat(pick)), open = [], done = 0, busy = false, box = document.getElementById('g2');
+  g2ask('Найди пару!');
+  box.innerHTML = '<div class="opts">' + cards.map(function(it, k){ return '<button class="opt flip" data-k="' + k + '">❓</button>'; }).join('') + '</div>';
+  box.firstChild.onclick = function(e){ var b = e.target.closest('.opt'); if (!b || busy || b.classList.contains('good') || open.indexOf(b) >= 0) return;
+    var it = cards[b.dataset.k]; b.innerHTML = vis(it); say(it.ru); open.push(b);
+    if (open.length < 2) return;
+    var a = open[0], c = open[1]; open = [];
+    if (cards[a.dataset.k] === cards[c.dataset.k]) { a.classList.add('good'); c.classList.add('good'); g2cheer(true); if (++done === 3) g2win(''); }
+    else { busy = true; g2miss = true; setTimeout(function(){ a.textContent = '❓'; c.textContent = '❓'; busy = false; }, 1000); } };
+ },
+ sort: function() {
+  var tok = g2tok, isA = Math.random() < .5, it = shuffle(isA ? ANI : FRU)[0], box = document.getElementById('g2');
+  g2ask('Положи ' + it.ru + (isA ? ' в дом' : ' в корзину'));
+  box.style.position = 'relative';
+  box.innerHTML = '<div class="drag" id="dr">' + it.e + '</div><div class="bins"><div class="bin" data-a="1">🏠<small>дом</small></div><div class="bin" data-a="0">🧺<small>корзина</small></div></div>';
+  var d = document.getElementById('dr'), sx, sy, dx = 0, dy = 0, on = false; d.style.top = '10px';
+  d.onpointerdown = function(e){ on = true; sx = e.clientX; sy = e.clientY; d.setPointerCapture(e.pointerId); };
+  d.onpointermove = function(e){ if (!on) return; dx = e.clientX - sx; dy = e.clientY - sy; d.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.15)'; };
+  d.onpointerup = function(e){ if (!on) return; on = false; d.style.visibility = 'hidden'; var el = document.elementFromPoint(e.clientX, e.clientY); d.style.visibility = ''; var bn = el && el.closest('.bin');
+    if (bn && (bn.dataset.a === '1') === isA) { d.style.transform = 'none'; d.style.top = '170px'; g2win(it.ru); } else { d.style.transform = 'none'; g2bad(); } };
+ },
+ paint: function() {
+  var cols = CATS[0].items, parts = shuffle([{k:'roof', ru:'крышу', h:'<polygon class="pt" data-p="roof" points="25,75 100,15 175,75"/>'}, {k:'wall', ru:'стену', h:'<rect class="pt" data-p="wall" x="40" y="75" width="120" height="85"/>'}, {k:'door', ru:'дверь', h:'<rect class="pt" data-p="door" x="88" y="108" width="26" height="52"/>'}]), step = 0, sel = null, tc, box = document.getElementById('g2');
+  var all = ['roof', 'wall', 'door'].map(function(k){ return parts.filter(function(p){ return p.k === k; })[0].h; }).join('');
+  box.innerHTML = '<svg class="house" viewBox="0 0 200 170">' + all + '</svg><div class="pal">' + cols.map(function(c, k){ return '<button class="sw" data-c="' + k + '" style="background:' + c.col + '"></button>'; }).join('') + '</div>';
+  function ask() { tc = cols[Math.floor(Math.random() * cols.length)]; g2ask('Раскрась ' + parts[step].ru + ' в ' + tc.ru + ' цвет'); }
+  ask();
+  box.onclick = function(e){
+    var sw = e.target.closest('.sw'); if (sw) { sel = cols[sw.dataset.c]; box.querySelectorAll('.sw').forEach(function(x){ x.classList.remove('sel'); }); sw.classList.add('sel'); say(sel.ru); return; }
+    var pt = e.target.closest('.pt'); if (!pt || !sel || pt.dataset.p !== parts[step].k) { if (pt) g2bad(); return; }
+    if (sel !== tc) { g2bad(); return; }
+    pt.style.fill = tc.col; g2cheer(true); step++;
+    if (step === 3) { g2win(''); } else { say(PRAISE[0]); setTimeout(ask, 1200); } };
+ }
+};
 </script>
 </body>
 </html>
