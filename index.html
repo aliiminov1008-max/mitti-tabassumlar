@@ -424,6 +424,55 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 .tr-card.gh{animation:none;box-shadow:0 16px 26px rgba(0,0,0,.5);transform:scale(1.15) rotate(-5deg);opacity:1}
 .tr-card.bad{animation:shake .45s}
 .tr-seqrow{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+/* ===== SO'ZNI TO'G'RI YOZISH ===== */
+.sp-card{--ts:52px;margin-top:8px;padding:14px 14px 16px;border-radius:30px;background:linear-gradient(#e6f2ff,#fdf6e6);color:#1d2a44;box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.7)}
+.sp-title{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;line-height:1.15;margin-bottom:10px}
+.sp-title>span{font-size:28px}
+.sp-langs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:12px;border-radius:999px;background:#d8e0ee}
+.sp-langs button{border:0;border-radius:999px;padding:10px 6px;font-size:16px;font-weight:800;background:transparent;color:#55607d;touch-action:manipulation}
+.sp-times{grid-template-columns:repeat(4,1fr);margin-top:-4px}
+.sp-times button{font-size:14px!important;padding:9px 2px!important}
+.sp-chip.low{background:#ffd9d9;color:#c62828;animation:sppulse .6s infinite alternate}
+@keyframes sppulse{to{transform:scale(1.08)}}
+.sp-bar i.low{background:linear-gradient(90deg,#ff5d5d,#ff9f1c)}
+.rk-ov.sp-solid{background:linear-gradient(#1b1440,#0d0a24)}
+.sp-ovl{margin:14px 0 6px;font-weight:800;opacity:.9}
+.sp-langs button.on{background:#fff;color:#1d2a44;box-shadow:0 3px 8px rgba(40,60,110,.2)}
+.sp-chips{display:flex;gap:10px;flex-wrap:wrap}
+.sp-chip{background:#fff;border-radius:999px;padding:8px 16px;font-size:18px;font-weight:800;box-shadow:0 3px 8px rgba(40,60,110,.15)}
+.sp-bar{height:12px;border-radius:8px;background:#d8e0ee;margin:12px 0;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#3dbe7a,#ffd23f,#ff9f1c);transition:width .5s}
+.sp-ask{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.3;box-shadow:0 4px 12px rgba(40,60,110,.12)}
+.sp-owl{width:54px;height:60px;flex:none}.sp-owl svg{width:100%;height:100%;overflow:visible}
+.sp-pic{position:relative;margin:12px 0;height:190px;border-radius:28px;background:#fff;border:4px solid #ffd27a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(255,170,40,.25)}
+#spEmoji{font-size:118px;line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
+#spEmoji.in{animation:sppic .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sppic{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.sp-snd{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;border:none;background:#ffe6a8;font-size:22px;box-shadow:0 3px 0 #e0b255}
+.sp-pic.bounce{animation:trhop .6s}
+.sp-tiles,.sp-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto}
+.sp-slots{margin-top:16px}
+.sp-t,.sp-s{width:var(--ts);height:var(--ts);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--ts)*.62);line-height:1;color:#fff;user-select:none;-webkit-user-select:none}
+.sp-t{background:#56627f;box-shadow:0 5px 0 #38425c;cursor:pointer;touch-action:manipulation;transition:transform .12s,opacity .2s}
+.sp-t:active{transform:translateY(3px);box-shadow:0 2px 0 #38425c}
+.sp-t.used{opacity:.18;pointer-events:none}
+.sp-s{border:3px dashed #b3bccf;background:rgba(255,255,255,.65);color:#fff}
+.sp-s.f{border:0;background:#56627f;box-shadow:0 5px 0 #38425c;cursor:pointer;animation:sppop .25s}
+.sp-s.h,.sp-s.ok,.sp-s.reveal,.sp-s.bad{border:0}
+.sp-s.h{background:#ff9f1c;box-shadow:0 5px 0 #c26f00;cursor:default}
+.sp-s.ok{background:#2fb66a;box-shadow:0 5px 0 #1b7f47;animation:sphop .5s both;cursor:default}
+.sp-s.reveal{background:#ff9f1c;box-shadow:0 5px 0 #c26f00;cursor:default}
+.sp-s.bad{background:#ec5a5a;box-shadow:0 5px 0 #a82a2a;animation:shake .45s}
+@keyframes sppop{from{transform:scale(.5)}}
+@keyframes sphop{40%{transform:translateY(-12px)}}
+.sp-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.sp-b{height:62px;border:none;border-radius:24px;color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+.sp-b:active{transform:translateY(3px)}
+.sp-b.o{background:linear-gradient(#ffb347,#ff8c42);box-shadow:0 5px 0 #c9651d}
+.sp-b.b{background:linear-gradient(#38bdf8,#3b82f6);box-shadow:0 5px 0 #1f5cc4}
+.sp-b.p{background:linear-gradient(#c4a1ff,#9b7bff);box-shadow:0 5px 0 #6b4fcc}
+.sp-b.g{background:linear-gradient(#6fdc7a,#3dbe5a);box-shadow:0 5px 0 #25893c}
+.sp-b.dis{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -444,7 +493,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
     </div>
     <div class="card big" style="background:linear-gradient(135deg,#5fcf6b,#2c9a4a)" onclick="showScreen('ny')">
       <span class="ico">✨</span>
-      <div><b>Yangi o'yinlar</b><small>Sabzilar, yolka, paypoq, raketa, vagon</small></div>
+      <div><b>Yangi o'yinlar</b><small>Sabzilar, yolka, paypoq, raketa, vagon, so'z yozish</small></div>
     </div>
   </div>
 </div>
@@ -489,6 +538,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
       <button class="cat" style="--c:#e53935" onclick="g2start('shape')"><span class="ic">🧦</span><span class="nm" style="font-size:17px">Paypoq</span></button>
       <button class="cat" style="--c:#5b6cff" onclick="rkStart()"><span class="ic">🚀</span><span class="nm" style="font-size:17px">Raketa</span></button>
       <button class="cat" style="--c:#e8743b" onclick="trStart()"><span class="ic">🚂</span><span class="nm" style="font-size:15px">Yo'qolgan vagon</span></button>
+      <button class="cat" style="--c:#2f9e6b" onclick="spOpen()"><span class="ic">🔤</span><span class="nm" style="font-size:16px">So'z yozish</span></button>
     </div>
   </div>
 </div>
@@ -600,6 +650,31 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
     <div class="tr-tray" id="trTray"></div>
   </div>
   <div class="rk-ov" id="trOv"></div>
+</div>
+
+<!-- SO'ZNI TO'G'RI YOZISH -->
+<div id="screen-spell" class="screen">
+  <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div style="flex:1"></div><button class="rst" onclick="restartGame()">🔄</button></div>
+  <div class="page-content" style="padding-top:0">
+    <div class="sp-card" id="spCard">
+      <div class="sp-title"><span>🔤</span><div style="flex:1">So'zni to'g'ri yozing</div></div>
+      <div class="sp-langs"><button id="spLgRu" onclick="spStart('ru')">🇷🇺 Ruscha</button><button id="spLgUz" onclick="spStart('uz')">🇺🇿 O'zbekcha</button></div>
+      <div class="sp-langs sp-times"><button id="spTm60" onclick="spStart(undefined,60)">1 daq</button><button id="spTm120" onclick="spStart(undefined,120)">2 daq</button><button id="spTm300" onclick="spStart(undefined,300)">5 daq</button><button id="spTm0" onclick="spStart(undefined,0)">Vaqtsiz</button></div>
+      <div class="sp-chips"><span class="sp-chip" id="spC1"></span><span class="sp-chip">✅ <b id="spOk">0</b></span><span class="sp-chip">💡 <b id="spH">3</b></span></div>
+      <div class="sp-bar"><i id="spBar"></i></div>
+      <div class="sp-ask"><div class="sp-owl" data-ch="bunny"></div><div id="spMsg">Rasmdagi so'zni harflardan tering.</div></div>
+      <div class="sp-pic" id="spPic" onclick="spSay()"><div id="spEmoji"></div><button class="sp-snd" id="spSndB" aria-label="Tinglash">🔊</button></div>
+      <div class="sp-tiles" id="spTiles"></div>
+      <div class="sp-slots" id="spSlots"></div>
+      <div class="sp-btns">
+        <button class="sp-b o" id="spBH" onclick="spHint()"><span>💡 Yordam (<span id="spH2">3</span>)</span></button>
+        <button class="sp-b b" onclick="spClear()">↺ Tozalash</button>
+        <button class="sp-b p" onclick="spSkip()">⏭ O'tkazish</button>
+        <button class="sp-b g" onclick="spStart()">🔄 Qaytadan</button>
+      </div>
+    </div>
+  </div>
+  <div class="rk-ov" id="spOv"></div>
 </div>
 
 <!-- TUGADI -->
@@ -914,9 +989,8 @@ function vegClaps(n, span, vol) {
 }
 function vegSfx(kind) {
   if (vegMute) return; var c = vegCtx(); if (!c) return;
-  if (kind === 'ok') { vegClaps(16, .9, .55); vegTone(784, 0, .25, 'triangle', .25); vegTone(1047, .12, .35, 'triangle', .25); }
+  if (kind === 'ok') { vegTone(784, 0, .25, 'triangle', .25); vegTone(1047, .12, .35, 'triangle', .25); }
   else if (kind === 'win') {
-    vegClaps(46, 2.4, .6);
     [523, 659, 784, 1047, 784, 1047, 1319].forEach(function(f, i){ vegTone(f, i * .14, .3, 'triangle', .28); });
     vegTone(1319, 1.0, .9, 'sine', .22);
   } else if (kind === 'tok') { vegTone(784, 0, .22, 'triangle', .28); vegTone(1047, .12, .3, 'triangle', .28); vegTone(1319, .26, .35, 'triangle', .22);
@@ -997,6 +1071,7 @@ function restartGame() {
   if (document.getElementById('screen-g2').classList.contains('active')) g2start(curG2);
   else if (document.getElementById('screen-rocket').classList.contains('active')) rkStart();
   else if (document.getElementById('screen-train').classList.contains('active')) trStart();
+  else if (document.getElementById('screen-spell').classList.contains('active')) spStart();
   else if (document.getElementById('screen-game').classList.contains('active')) startGame();
 }
 // ---------- Yolka sanoqlari ----------
@@ -1932,6 +2007,217 @@ function trInitOnce() {
   }, 230);
 }
 
+
+// ============================================================
+// SO'ZNI TO'G'RI YOZISH — rasm bo'yicha so'z terish
+// ============================================================
+var SP_R = 8;
+var SP_EXTRA = [['дом', '🏠'], ['солнце', '☀️'], ['цветок', '🌸'], ['рыба', '🐟'], ['птица', '🐦'], ['книга', '📖'], ['мяч', '⚽'], ['звезда', '⭐'], ['луна', '🌙'], ['дерево', '🌳'], ['слон', '🐘'], ['лев', '🦁'], ['тигр', '🐯'], ['обезьяна', '🐵'], ['морковь', '🥕'], ['помидор', '🍅'], ['огурец', '🥒'], ['картошка', '🥔'], ['торт', '🎂'], ['мороженое', '🍦'], ['зайчик', '🐰'], ['лягушка', '🐸'], ['бабочка', '🦋'], ['ёжик', '🦔']];
+var spLang = 'ru', spSecs = 120, spQueue = [], spUsed = {}, spEnd = 0, spTimer = null, spHidAt = 0, spToks = [], spWords = [], spIdx = 0, spOkN = 0, spClean = 0, spHintsLeft = 3, spTok = 0, spBusy = true, spWord = '', spTiles = [], spSlots = [], spLock = [], spMiss = false, spReady = false;
+
+
+var SP_UZ = [
+ ['it','🐶'],['mushuk','🐱'],['sigir','🐄'],['ot','🐴'],['echki','🐐'],["qo'y",'🐑'],['tovuq','🐔'],["o'rdak",'🦆'],["xo'roz",'🐓'],["bo'ri",'🐺'],['tulki','🦊'],['ayiq','🐻'],['quyon','🐰'],['sichqon','🐭'],['fil','🐘'],['sher','🦁'],["yo'lbars",'🐯'],['maymun','🐵'],['ilon','🐍'],['qurbaqa','🐸'],['baliq','🐟'],['kapalak','🦋'],['ari','🐝'],['chumoli','🐜'],['toshbaqa','🐢'],['burgut','🦅'],['boyqush','🦉'],["o'rgimchak",'🕷️'],["ko'rshapalak",'🦇'],['tuya','🐫'],['zebra','🦓'],['jirafa','🦒'],['delfin','🐬'],
+ ['olma','🍎'],['nok','🍐'],['banan','🍌'],['uzum','🍇'],['tarvuz','🍉'],['qovun','🍈'],['shaftoli','🍑'],['gilos','🍒'],['limon','🍋'],['qulupnay','🍓'],['apelsin','🍊'],['sabzi','🥕'],['pomidor','🍅'],['bodring','🥒'],['kartoshka','🥔'],['piyoz','🧅'],["qo'ziqorin",'🍄'],['non','🍞'],['pishloq','🧀'],['tuxum','🥚'],['sut','🥛'],['asal','🍯'],['tort','🎂'],["go'sht",'🥩'],["sho'rva",'🍲'],["sariyog'",'🧈'],['choy','🍵'],['muzqaymoq','🍦'],
+ ['uy','🏠'],['quyosh','☀️'],['oy','🌙'],['yulduz','⭐'],['gul','🌸'],['daraxt','🌳'],['kitob','📖'],["to'p",'⚽'],['soat','⌚'],['qalam','✏️'],['kalit','🔑'],['soyabon','☂️'],['chiroq','💡'],['telefon','📱'],["sovg'a",'🎁'],['bayroq','🚩'],["g'isht",'🧱'],['archa','🎄'],["tog'",'⛰️'],['bulut','☁️'],["yomg'ir",'🌧️'],['qor','❄️'],['olov','🔥'],['suv','💧'],["qo'ng'iroq",'🔔'],["qo'shiq",'🎵'],["o'yin",'🎮'],["o'yinchoq",'🧸'],["do'st",'🤝'],["ko'zoynak",'👓'],['qalpoq','🧢'],["qo'lqop",'🧤'],['paypoq','🧦'],["ko'ylak",'👕'],['shim','👖'],['etik','👢'],['qaychi','✂️'],['mashina','🚗'],['avtobus','🚌'],['samolyot','✈️'],['poyezd','🚂'],['velosiped','🚲'],['kema','🚢'],['qayiq','⛵'],['traktor','🚜'],
+ ["ko'z",'👁️'],['quloq','👂'],['burun','👃'],["og'iz",'👄'],["qo'l",'✋'],['oyoq','🦶'],['tish','🦷'],['bola','👶'],['qiz','👧'],["o'g'il",'👦'],['buvi','👵'],['bobo','👴'],['ona','👩'],['ota','👨'],
+ ["san'at",'🎨'],["sur'at",'📷'],["e'lon",'📢'],["ta'til",'🏖️'],["she'r",'📜']
+];
+SP_EXTRA = SP_EXTRA.concat([
+ ['свинья','🐷'],['коза','🐐'],['овца','🐑'],['волк','🐺'],['белка','🐿️'],['крокодил','🐊'],['змея','🐍'],['черепаха','🐢'],['пингвин','🐧'],['сова','🦉'],['орёл','🦅'],['попугай','🦜'],['жираф','🦒'],['зебра','🦓'],['верблюд','🐫'],['кенгуру','🦘'],['паук','🕷️'],['муравей','🐜'],['пчела','🐝'],['краб','🦀'],['кит','🐳'],['дельфин','🐬'],['осьминог','🐙'],['улитка','🐌'],['петух','🐓'],['бегемот','🦛'],['носорог','🦏'],['панда','🐼'],['лебедь','🦢'],['цыплёнок','🐥'],['динозавр','🦖'],['акула','🦈'],['бык','🐂'],['олень','🦌'],['мишка','🧸'],
+ ['лимон','🍋'],['вишня','🍒'],['персик','🍑'],['ананас','🍍'],['киви','🥝'],['дыня','🍈'],['кокос','🥥'],['лук','🧅'],['чеснок','🧄'],['кукуруза','🌽'],['перец','🌶️'],['баклажан','🍆'],['капуста','🥬'],['гриб','🍄'],['орех','🥜'],['пицца','🍕'],['бутерброд','🥪'],['печенье','🍪'],['шоколад','🍫'],['пончик','🍩'],['сок','🧃'],['чай','🍵'],['кофе','☕'],['вода','💧'],['масло','🧈'],['мясо','🥩'],['рис','🍚'],['макароны','🍝'],['пирог','🥧'],['мёд','🍯'],
+ ['ключ','🔑'],['зонт','☂️'],['лампа','💡'],['телефон','📱'],['часы','⌚'],['очки','👓'],['ножницы','✂️'],['карандаш','✏️'],['кровать','🛏️'],['стул','🪑'],['дверь','🚪'],['телевизор','📺'],['компьютер','💻'],['камера','📷'],['гитара','🎸'],['барабан','🥁'],['скрипка','🎻'],['пианино','🎹'],['труба','🎺'],['подарок','🎁'],['шарик','🎈'],['флаг','🚩'],['корона','👑'],['кольцо','💍'],['сумка','👜'],['рюкзак','🎒'],['шляпа','👒'],['сапог','👢'],['кубик','🎲'],['робот','🤖'],['привидение','👻'],['ангел','👼'],['клоун','🤡'],['принцесса','👸'],['король','🤴'],['сердце','❤️'],['зуб','🦷'],['язык','👅'],['кость','🦴'],['мозг','🧠'],
+ ['гора','⛰️'],['радуга','🌈'],['облако','☁️'],['снег','❄️'],['огонь','🔥'],['молния','⚡'],['дождь','🌧️'],['ёлка','🎄'],['пальма','🌴'],['кактус','🌵'],['лист','🍃'],['роза','🌹'],['тюльпан','🌷'],['подсолнух','🌻'],['вулкан','🌋'],['остров','🏝️'],['корабль','🚢'],['вертолёт','🚁'],['трактор','🚜'],['ракета','🚀'],['такси','🚕'],['трамвай','🚋'],['мотоцикл','🏍️'],['светофор','🚦'],['замок','🏰'],['школа','🏫'],['больница','🏥'],['мост','🌉'],['палатка','⛺'],['фонтан','⛲']
+]);
+SP_UZ = SP_UZ.concat([
+ ["cho'chqa",'🐷'],['kiyik','🦌'],['qoplon','🐆'],['timsoh','🐊'],['kenguru','🦘'],['kalamush','🐀'],['pingvin','🐧'],['chumchuq','🐦'],["jo'ja",'🐥'],['oqqush','🦢'],["to'tiqush",'🦜'],["ho'kiz",'🐂'],['qisqichbaqa','🦀'],['kit','🐳'],['akula','🦈'],["qo'ng'iz",'🐞'],['sakkizoyoq','🐙'],['shilliqqurt','🐌'],['begemot','🦛'],['karkidon','🦏'],['panda','🐼'],['dinozavr','🦖'],
+ ['ananas','🍍'],['kivi','🥝'],['kokos','🥥'],['baqlajon','🍆'],['qalampir','🌶️'],['karam','🥬'],['sarimsoq','🧄'],["yong'oq",'🥜'],['pitsa','🍕'],['sendvich','🥪'],['shokolad','🍫'],['kofe','☕'],['sharbat','🧃'],['guruch','🍚'],['makaron','🍝'],['palov','🍛'],['manti','🥟'],["lag'mon",'🍜'],['shashlik','🍢'],['pirog','🥧'],
+ ['karavot','🛏️'],['eshik','🚪'],['televizor','📺'],['kompyuter','💻'],['gitara','🎸'],["nog'ora",'🥁'],['skripka','🎻'],['pianino','🎹'],['karnay','🎺'],['shar','🎈'],['toj','👑'],['uzuk','💍'],['sumka','👜'],['ryukzak','🎒'],['shlyapa','👒'],['qulf','🔒'],["bolg'a",'🔨'],['daftar','📓'],['ruchka','🖊️'],['xarita','🗺️'],['globus','🌍'],['tarozi','⚖️'],['mikroskop','🔬'],['teleskop','🔭'],['raketa','🚀'],['robot','🤖'],['arvoh','👻'],['farishta','👼'],['masxaraboz','🤡'],['malika','👸'],['shoh','🤴'],['maktab','🏫'],['kasalxona','🏥'],["ko'prik",'🌉'],['chodir','⛺'],['favvora','⛲'],['vulqon','🌋'],['orol','🏝️'],['kamalak','🌈'],['chaqmoq','⚡'],['palma','🌴'],['kaktus','🌵'],['barg','🍃'],['atirgul','🌹'],['lola','🌷'],['kungaboqar','🌻'],['yurak','❤️'],['til','👅'],['suyak','🦴'],['miya','🧠'],['kubik','🎲'],['svetofor','🚦'],['vertolyot','🚁'],['taksi','🚕'],['tramvay','🚋'],['mototsikl','🏍️'],
+ ["qal'a",'🏰'],["ta'lim",'🎓'],["a'lo",'💯']
+]);
+function spTokens(w, lang) { return lang === 'uz' ? (w.match(/o'|g'|sh|ch|'|./g) || []) : w.split(''); }
+function spD(t) { return t === "'" ? 'ʼ' : t.replace("'", 'ʻ'); }
+function spAlive(tok) { return tok === spTok && document.getElementById('screen-spell').classList.contains('active'); }
+function spSnd(kind) {
+  if (kind === 'pop') trTone(520, 780, 0.08, 'sine', 0.12);
+  else if (kind === 'ok') { [523, 659, 784, 1047].forEach(function (f, i) { trTone(f, f, 0.22, 'triangle', 0.2, i * 0.1); }); }
+  else if (kind === 'bad') trSndWrong();
+  else if (kind === 'hint') { trTone(880, 1320, 0.15, 'sine', 0.14); }
+}
+function spSay() { if (spWord && spLang === 'ru') say(spWord); }
+function spMsg(t) { document.getElementById('spMsg').innerHTML = t; }
+function spBind() {
+  document.getElementById('spTiles').addEventListener('click', function (e) {
+    var t = e.target.closest('.sp-t'); if (!t || spBusy || t.classList.contains('used')) return;
+    var k = +t.dataset.k, i = spSlots.indexOf(-1); if (i < 0) return;
+    spSlots[i] = k; spSnd('pop'); hap('light'); spDraw();
+    if (spSlots.indexOf(-1) < 0) spCheck();
+  });
+  document.getElementById('spSlots').addEventListener('click', function (e) {
+    var s = e.target.closest('.sp-s'); if (!s || spBusy) return;
+    var i = +s.dataset.i; if (spSlots[i] < 0 || spLock[i]) return;
+    spSlots[i] = -1; spDraw();
+  });
+}
+function spRound() {
+  var tok = spTok, w = spSecs ? spNextWord() : spWords[spIdx];
+  spWord = w.w; spToks = w.t.slice(); spBusy = false; spMiss = false; spSlots = []; spLock = []; spMsg("Rasmdagi so'zni harflardan tering.");
+  var letters = spToks, order, tries = 0;
+  do { order = shuffle(letters.map(function (_, i) { return i; })); tries++; } while (tries < 20 && letters.length > 1 && order.every(function (o, i) { return letters[o] === letters[i]; }));
+  spTiles = order.map(function (o) { return letters[o]; });
+  letters.forEach(function () { spSlots.push(-1); spLock.push(false); });
+  var em = document.getElementById('spEmoji'); em.textContent = w.e; em.classList.remove('in'); void em.offsetWidth; em.classList.add('in');
+  var n = letters.length, cols = n <= 6 ? n : Math.ceil(n / 2), card = document.getElementById('spCard'), W = document.getElementById('spTiles').parentNode.clientWidth - 28 || 300;
+  var ts = Math.max(30, Math.min(58, Math.floor((W - (cols - 1) * 8) / cols)));
+  card.style.setProperty('--ts', ts + 'px');
+  var mw = (cols * (ts + 8) - 8) + 'px'; document.getElementById('spTiles').style.maxWidth = mw; document.getElementById('spSlots').style.maxWidth = mw;
+  spHud(); spDraw();
+  if (spLang === 'ru') setTimeout(function () { if (spAlive(tok) && !spBusy) say(spWord); }, 500);
+}
+function spDraw() {
+  var used = {}; spSlots.forEach(function (k) { if (k >= 0) used[k] = 1; });
+  document.getElementById('spTiles').innerHTML = spTiles.map(function (ch, k) { return '<div class="sp-t' + (used[k] ? ' used' : '') + '" data-k="' + k + '">' + spD(ch) + '</div>'; }).join('');
+  document.getElementById('spSlots').innerHTML = spSlots.map(function (k, i) { return '<div class="sp-s' + (k >= 0 ? (spLock[i] ? ' h' : ' f') : '') + '" data-i="' + i + '">' + (k >= 0 ? spD(spTiles[k]) : '') + '</div>'; }).join('');
+}
+function spCheck() {
+  var tok = spTok, got = spSlots.map(function (k) { return spTiles[k]; }).join('');
+  if (got === spWord) {
+    spBusy = true; spOkN++; if (!spMiss) spClean++;
+    var sl = document.querySelectorAll('#spSlots .sp-s'); sl.forEach(function (s, i) { s.className = 'sp-s ok'; s.style.animationDelay = (i * 0.07) + 's'; });
+    var pic = document.getElementById('spPic'); pic.classList.remove('bounce'); void pic.offsetWidth; pic.classList.add('bounce');
+    spSnd('ok'); hap('success'); spMsg(RK_OK[Math.floor(Math.random() * RK_OK.length)] + ' ' + spWord); if (spLang === 'ru') say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' ' + spWord); spConfetti();
+    spHud(); setTimeout(function () { if (spAlive(tok)) spNext(); }, spSecs ? 1100 : 1900);
+  } else {
+    spMiss = true; spBusy = true; spSnd('bad'); hap('error'); spMsg("Yana urinib ko'ring 💪"); if (spLang === 'ru') say('Попробуй ещё!');
+    document.querySelectorAll('#spSlots .sp-s').forEach(function (s, i) { if (!spLock[i]) s.className = 'sp-s bad'; });
+    setTimeout(function () { if (!spAlive(tok)) return; spSlots = spSlots.map(function (k, i) { return spLock[i] ? k : -1; }); spBusy = false; spDraw(); }, 800);
+  }
+}
+function spClear() { if (spBusy) return; spSlots = spSlots.map(function (k, i) { return spLock[i] ? k : -1; }); spDraw(); }
+function spHint() {
+  if (spBusy || spHintsLeft <= 0) return;
+  var i, k, j;
+  for (i = 0; i < spToks.length; i++) if (spSlots[i] < 0 || spTiles[spSlots[i]] !== spToks[i]) break;
+  if (i >= spToks.length) return;
+  spSlots[i] = -1;
+  var usedK = {}; spSlots.forEach(function (x) { if (x >= 0) usedK[x] = 1; });
+  for (k = 0; k < spTiles.length; k++) if (!usedK[k] && spTiles[k] === spToks[i]) break;
+  if (k >= spTiles.length) {
+    for (j = 0; j < spSlots.length; j++) if (!spLock[j] && spSlots[j] >= 0 && spTiles[spSlots[j]] === spToks[i]) { k = spSlots[j]; spSlots[j] = -1; break; }
+  }
+  if (k >= spTiles.length) return;
+  spSlots[i] = k; spLock[i] = true; spHintsLeft--; spMiss = true; spSnd('hint'); hap('light'); spHud(); spDraw();
+  if (spSlots.indexOf(-1) < 0) spCheck();
+}
+function spSkip() {
+  if (spBusy) return; spBusy = true; var tok = spTok;
+  var pool = spTiles.map(function (c, k) { return k; });
+  spSlots = spToks.map(function (ch) { for (var q = 0; q < pool.length; q++) { if (spTiles[pool[q]] === ch) { return pool.splice(q, 1)[0]; } } return -1; });
+  spDraw(); document.querySelectorAll('#spSlots .sp-s').forEach(function (s) { s.className = 'sp-s reveal'; });
+  if (spLang === 'ru') say(spWord); spMsg(spWord); setTimeout(function () { if (spAlive(tok)) spNext(); }, spSecs ? 1300 : 1700);
+}
+function spConfetti() {
+  var pic = document.getElementById('spPic'), em = ['⭐', '✨', '🎉', '🌟', '🎈'];
+  for (var i = 0; i < 12; i++) {
+    var e = document.createElement('div'); e.className = 'tr-conf'; e.textContent = em[i % em.length];
+    e.style.cssText = 'left:' + (15 + Math.random() * 70) + '%;top:' + (35 + Math.random() * 30) + '%;--dx:' + ((Math.random() - 0.5) * 140) + 'px;--dy:' + (-50 - Math.random() * 100) + 'px';
+    pic.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 1200); })(e);
+  }
+}
+function spPool() {
+  var pool = [], seenW = {}, seenE = {};
+  function add(w, e) { if (seenW[w] || seenE[e]) return; seenW[w] = seenE[e] = 1; pool.push({w: w, e: e, t: spTokens(w, spLang)}); }
+  if (spLang === 'uz') { SP_UZ.forEach(function (x) { add(x[0], x[1]); }); return pool; }
+  CATS.forEach(function (c) { if (c.id === 'colors' || c.id === 'count') return; c.items.forEach(function (i) { if (i.e) add(i.ru, i.e); }); });
+  SP_EXTRA.forEach(function (x) { add(x[0], x[1]); });
+  return pool;
+}
+function spPick() {
+  var all = spPool(), p = all.filter(function (x) { return !spUsed[x.w]; });
+  if (p.length < 14) { spUsed = {}; p = all; }
+  p = shuffle(p);
+  var out;
+  if (spLang === 'uz') {
+    var tut = p.filter(function (x) { return x.t.indexOf("'") >= 0; });
+    var dig = p.filter(function (x) { return x.t.some(function (t) { return t === "o'" || t === "g'"; }); });
+    var plain = p.filter(function (x) { return x.w.indexOf("'") < 0 && x.t.length <= 7; });
+    out = tut.slice(0, 1);
+    dig.filter(function (x) { return out.indexOf(x) < 0; }).slice(0, 2).forEach(function (x) { out.push(x); });
+    plain.slice(0, SP_R - out.length).forEach(function (x) { out.push(x); });
+  } else {
+    var a = p.filter(function (x) { return x.w.length <= 5; }), b = p.filter(function (x) { return x.w.length >= 6 && x.w.length <= 7; }), c = p.filter(function (x) { return x.w.length >= 8; });
+    out = a.slice(0, 3).concat(b.slice(0, 3), c.slice(0, 2));
+  }
+  p.forEach(function (x) { if (out.length < SP_R && out.indexOf(x) < 0) out.push(x); });
+  out.sort(function (a, b) { return a.t.length - b.t.length || Math.random() - 0.5; });
+  return out;
+}
+function spNextWord() { if (!spQueue.length) spQueue = spPick(); var w = spQueue.shift(); spUsed[w.w] = 1; return w; }
+function spFmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function spChip1(rem) {
+  var c = document.getElementById('spC1');
+  if (spSecs) { if (rem === undefined) rem = spEnd - Date.now(); c.innerHTML = '⏱ <b>' + spFmt(rem) + '</b>'; c.classList.toggle('low', rem <= 10000); }
+  else { c.classList.remove('low'); c.innerHTML = '📍 <b>' + Math.min(spIdx + 1, SP_R) + '</b>/' + SP_R; }
+}
+function spHud() {
+  spChip1(); document.getElementById('spOk').textContent = spOkN;
+  document.getElementById('spH').textContent = spHintsLeft; document.getElementById('spH2').textContent = spHintsLeft;
+  document.getElementById('spBH').classList.toggle('dis', spHintsLeft <= 0);
+  if (!spSecs) document.getElementById('spBar').style.width = (spIdx / SP_R * 100) + '%';
+}
+function spTick(tok) {
+  if (!spAlive(tok)) { clearInterval(spTimer); return; }
+  var rem = spEnd - Date.now();
+  if (rem <= 0) { spTimeUp(); return; }
+  spChip1(rem);
+  var bar = document.getElementById('spBar'); bar.style.width = (rem / (spSecs * 1000) * 100) + '%'; bar.classList.toggle('low', rem <= 10000);
+}
+function spTimeUp() { clearInterval(spTimer); spTok++; spBusy = true; spFinish(true); }
+function spOpen() {
+  clearInterval(spTimer); spTok++; spBusy = true; trCtx(); showScreen('spell');
+  var ov = document.getElementById('spOv');
+  ov.innerHTML = '<div class="rk-ovbox"><div class="ch" style="margin:0 auto 4px;width:96px;height:104px">' + CH.bunny + '</div><div class="rk-ovt">So\'z yozish</div>' +
+    '<div class="sp-ovl">Tilni tanlang</div><div class="sp-langs"><button id="spOL_ru" onclick="spPickL(\'ru\')">🇷🇺 Ruscha</button><button id="spOL_uz" onclick="spPickL(\'uz\')">🇺🇿 O\'zbekcha</button></div>' +
+    '<div class="sp-ovl">Vaqtni tanlang</div><div class="sp-btns" style="margin-top:6px"><button class="sp-b o" onclick="spGo(60)">⏱ 1 daqiqa</button><button class="sp-b b" onclick="spGo(120)">⏱ 2 daqiqa</button><button class="sp-b p" onclick="spGo(300)">⏱ 5 daqiqa</button><button class="sp-b g" onclick="spGo(0)">♾ Vaqtsiz</button></div>' +
+    '<button class="btn2" style="margin-top:14px" onclick="goHome()">🏠 Bosh sahifa</button></div>';
+  ov.className = 'rk-ov show sp-solid'; spMarkL();
+}
+function spPickL(l) { spLang = l; spMarkL(); }
+function spMarkL() { ['ru', 'uz'].forEach(function (l) { var b = document.getElementById('spOL_' + l); if (b) b.classList.toggle('on', spLang === l); }); }
+function spGo(secs) { spStart(spLang, secs); }
+function spStart(lang, secs) {
+  if (lang) spLang = lang; if (typeof secs === 'number') spSecs = secs;
+  clearInterval(spTimer); trCtx(); spTok++; var tok = spTok;
+  spUsed = {}; spQueue = []; spWords = spSecs ? [] : spPick();
+  spIdx = 0; spOkN = 0; spClean = 0; spHintsLeft = spSecs === 0 ? 3 : spSecs <= 60 ? 3 : spSecs <= 120 ? 5 : 8;
+  document.getElementById('spOv').className = 'rk-ov'; document.getElementById('spOv').innerHTML = '';
+  document.getElementById('spLgRu').classList.toggle('on', spLang === 'ru'); document.getElementById('spLgUz').classList.toggle('on', spLang === 'uz');
+  [60, 120, 300, 0].forEach(function (v) { document.getElementById('spTm' + v).classList.toggle('on', spSecs === v); });
+  document.getElementById('spSndB').style.display = spLang === 'uz' ? 'none' : '';
+  var bar = document.getElementById('spBar'); bar.classList.remove('low'); bar.style.width = spSecs ? '100%' : '0';
+  if (!spReady) { spReady = true; spBind(); }
+  showScreen('spell');
+  if (spSecs) { spEnd = Date.now() + spSecs * 1000; spTimer = setInterval(function () { spTick(tok); }, 250); }
+  spRound();
+}
+function spNext() {
+  spIdx++; if (!spSecs && spIdx >= SP_R) { spFinish(); return; } spRound();
+}
+function spFinish(timeUp) {
+  var ov = document.getElementById('spOv'), st, rec = '', key = 'sp_best_' + spLang + '_' + spSecs;
+  spBusy = true; clearInterval(spTimer);
+  if (spSecs) {
+    var pm = spOkN / (spSecs / 60); st = pm >= 5 ? 3 : pm >= 3 ? 2 : 1;
+    try { var bst = +localStorage.getItem(key) || 0; if (spOkN > bst) { localStorage.setItem(key, spOkN); rec = '🏆 Yangi rekord: ' + spOkN + '!'; } else rec = '🏆 Rekord: ' + bst; } catch (e) {}
+  } else { st = spClean >= 6 ? 3 : spClean >= 3 ? 2 : 1; document.getElementById('spBar').style.width = '100%'; }
+  ov.innerHTML = '<div class="rk-ovbox"><div class="ch" style="margin:0 auto 6px;width:120px;height:130px">' + CH.bear + '</div><div style="font-size:42px;letter-spacing:6px">' + '⭐'.repeat(st) + '</div>' +
+    '<div class="rk-ovt" style="margin-top:8px">' + (timeUp ? 'Vaqt tugadi! ⏰' : 'Barakalla!') + '</div><div style="margin-bottom:6px">' + spOkN + ' ta so\'zni to\'g\'ri yozdingiz ✍️</div>' + (rec ? '<div style="margin-bottom:14px;color:#ffd34d;font-weight:800">' + rec + '</div>' : '<div style="margin-bottom:10px"></div>') +
+    '<button class="play" onclick="spStart()">🔁 Yana o\'ynaymiz</button><button class="btn2" style="margin-top:10px" onclick="spOpen()">⏱ Vaqtni o\'zgartirish</button><button class="btn2" style="margin-top:10px" onclick="goHome()">🏠 Bosh sahifa</button></div>';
+  ov.className = 'rk-ov show'; spSnd('ok'); if (spLang === 'ru') say('Молодец!'); hap('success');
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) spHidAt = Date.now(); else if (spHidAt && spSecs && spEnd) { spEnd += Date.now() - spHidAt; spHidAt = 0; }
+});
 </script>
 </body>
 </html>
