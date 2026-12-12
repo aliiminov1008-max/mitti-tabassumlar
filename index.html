@@ -451,6 +451,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 .sp-snd{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;border:none;background:#ffe6a8;font-size:22px;box-shadow:0 3px 0 #e0b255}
 .sp-pic.bounce{animation:trhop .6s}
 .sp-tiles,.sp-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto}
+.sp-tiles{margin-top:14px}
 .sp-slots{margin-top:16px}
 .sp-t,.sp-s{width:var(--ts);height:var(--ts);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--ts)*.62);line-height:1;color:#fff;user-select:none;-webkit-user-select:none}
 .sp-t{background:#56627f;box-shadow:0 5px 0 #38425c;cursor:pointer;touch-action:manipulation;transition:transform .12s,opacity .2s}
@@ -473,6 +474,180 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 .sp-b.p{background:linear-gradient(#c4a1ff,#9b7bff);box-shadow:0 5px 0 #6b4fcc}
 .sp-b.g{background:linear-gradient(#6fdc7a,#3dbe5a);box-shadow:0 5px 0 #25893c}
 .sp-b.dis{opacity:.45;pointer-events:none}
+
+/* ===== KENG EKRAN (elektron doska, planshet yotiq): ekran ikkiga bo'linadi ===== */
+@media (min-width:700px) and (orientation:landscape){
+ .bottom-nav{padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
+ .nav-btn{padding:2px 26px}
+ /* Raketa: chapda osmon, o'ngda savol va javoblar */
+ #screen-rocket .page-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;align-items:start;padding:8px 2vw 84px}
+ #screen-rocket .rk-sky{grid-column:1;grid-row:1 / span 5;height:calc(100vh - 170px);max-height:none;min-height:320px}
+ #screen-rocket .page-content > :not(.rk-sky){grid-column:2;margin-top:0}
+ #screen-rocket .opts{gap:12px}
+ #screen-rocket .opt{aspect-ratio:auto;height:min(25vh,230px);font-size:min(10vh,86px)}
+ #screen-rocket .rk-prompt{min-height:0}
+ /* So'z yozish: chapda rasm, o'ngda harflar va tugmalar */
+ #screen-spell .page-content{padding:0 2vw 84px}
+ .sp-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:26px;padding:14px 22px 18px;margin-top:2px}
+ .sp-title{font-size:min(4vh,30px);margin-bottom:6px}
+ .sp-title>span{font-size:min(4.4vh,32px)}
+ .sp-langs{margin-bottom:8px}
+ .sp-langs button{padding:7px 6px;font-size:min(2.7vh,21px)}
+ .sp-times{margin-top:0}.sp-times button{font-size:min(2.2vh,16px)!important}
+ .sp-chip{padding:6px 16px;font-size:min(3vh,23px)}
+ .sp-bar{margin:8px 0}
+ .sp-pic{height:min(46vh,470px);margin:8px 0 0}
+ #spEmoji{font-size:min(28vh,230px)}
+ .sp-ask{margin-top:0;font-size:min(3vh,24px);padding:min(1.6vh,14px) 16px}
+ .sp-slots{margin-top:2vh}
+ .sp-btns{margin-top:2.6vh;gap:14px}.sp-b{height:min(8.6vh,74px);font-size:min(3vh,24px)}
+ /* Vagon: yuqorida poyezd, pastda xabar va raqamlar yonma-yon */
+ #screen-train .page-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start;padding:6px 2vw 84px}
+ #screen-train .tr-scene{grid-column:1 / -1;margin:0 auto;width:100%;max-width:min(1300px,calc((100vh - 300px) * 2.9));height:min(49vh,520px)}
+ #screen-train .tr-msg{grid-column:1;grid-row:2 / span 2;margin-top:0}
+ #screen-train .tr-cap{grid-column:2;grid-row:2;margin:0}
+ #screen-train .tr-tray{grid-column:2;grid-row:3}
+ .tr-card{width:min(12vh,100px);height:min(12vh,100px);font-size:min(6.2vh,52px)}
+ #trHead{font-size:min(3.2vh,26px)}
+ .tr-ch span{min-width:min(6vh,52px);height:min(5.2vh,44px);font-size:min(3vh,26px);line-height:min(4.6vh,38px)}
+}
+
+/* ===== ELEKTRON DOSKA REJIMI: kichikroq kartalar, ko'proq o'yin bir ekranda ===== */
+.boardtoggle{position:absolute;top:12px;right:12px;z-index:5;width:46px;height:46px;border-radius:50%;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--gb);color:var(--txt);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.boardtoggle:active{transform:translateY(2px)}
+.boardtoggle.on{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;box-shadow:0 4px 14px rgba(212,175,106,.55)}
+.mt-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:200;background:rgba(20,16,40,.94);color:#fff;border:1px solid var(--gb);padding:12px 20px;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:mttoast 2.2s forwards;pointer-events:none}
+@keyframes mttoast{0%{opacity:0;transform:translate(-50%,-10px)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+body.board .header,body.wide .header{padding-top:46px}
+body.board .header h1,body.wide .header h1{font-size:26px}
+body.board .header p,body.wide .header p{font-size:14px}
+body.board .chars,body.wide .chars{height:74px;margin-top:2px}
+body.board .header .ch,body.wide .header .ch{width:60px;height:68px}
+body.board #screen-home .page-content,body.wide #screen-home .page-content{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1100px;margin:0 auto;padding-top:14px}
+body.board .card.big,body.wide .card.big{margin-bottom:0;padding:12px 18px}
+body.board .big .ico,body.wide .big .ico{font-size:34px}
+body.board .big b,body.wide .big b{font-size:20px}
+body.board .big small,body.wide .big small{font-size:12px}
+body.board .title,body.wide .title{font-size:22px;margin:0 0 4px}
+body.board .title .mascot,body.wide .title .mascot{width:40px!important;height:44px!important}
+body.board .grid,body.wide .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;max-width:1100px;margin:8px auto 0}
+body.board .cat,body.wide .cat{aspect-ratio:1.08}
+body.board .cat .ic,body.wide .cat .ic{font-size:36px}
+body.board .cat .nm,body.wide .cat .nm{font-size:15px!important}
+body.board .cards,body.wide .cards{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-width:1100px;margin:0 auto}
+body.board .tcard,body.wide .tcard{padding:6px 4px}
+body.board #screen-cat .page-content,body.wide #screen-cat .page-content,body.board #screen-games .page-content,body.wide #screen-games .page-content,body.board #screen-ny .page-content,body.wide #screen-ny .page-content{max-width:1100px;margin:0 auto}
+body.board #screen-cat .play,body.wide #screen-cat .play{width:auto;min-width:240px;display:block;margin:6px auto 10px;padding:10px 28px;font-size:20px}
+body.board #screen-game .page-content,body.wide #screen-game .page-content{max-width:1100px;margin:0 auto}
+body.board #screen-game .prompt,body.wide #screen-game .prompt{min-height:84px;padding:8px}
+body.board #screen-game .things,body.wide #screen-game .things{font-size:24px}
+body.board #screen-game .opts,body.wide #screen-game .opts{gap:10px;margin-top:8px}
+body.board #screen-game .opt,body.wide #screen-game .opt{aspect-ratio:auto;height:min(24vh,190px);font-size:min(8vh,60px)}
+body.board #screen-game .word,body.wide #screen-game .word{font-size:24px;height:32px;margin-top:6px}
+
+/* ===== QISHKI REJIM (Musiqashunos kabi): girlyanda, qor, Santa, archa ===== */
+#wtop,#wcorner{display:none;position:fixed;pointer-events:none}
+body.winter #wtop,body.winter #wcorner{display:block}
+#wtop{left:0;right:0;top:0;height:100%;z-index:25;overflow:hidden}
+#wcorner{left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));height:0;z-index:19}
+body.board #wcorner,body.wide #wcorner{bottom:calc(58px + env(safe-area-inset-bottom))}
+body.winter .screen{padding-top:30px}
+#wgar{position:absolute;left:0;top:0;width:100%;height:42px}
+#wgar svg{display:block;width:100%;height:42px}
+.wb{animation:wtw 1.7s ease-in-out infinite alternate}
+.wb1{animation-delay:-.45s}.wb2{animation-delay:-.9s}.wb3{animation-delay:-1.35s}
+@keyframes wtw{from{opacity:.42}to{opacity:1}}
+.wf{position:absolute;top:-6vh;color:#fff;opacity:.9;line-height:1;text-shadow:0 0 6px rgba(190,225,255,.9);animation:wfall linear infinite;will-change:transform}
+.wf i{display:block;font-style:normal;animation:wsway ease-in-out infinite alternate}
+@keyframes wfall{to{transform:translateY(112vh)}}
+@keyframes wsway{from{transform:translateX(-14px) rotate(-20deg)}to{transform:translateX(14px) rotate(20deg)}}
+.wsanta,.wtree{position:absolute;bottom:0;font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.wsanta{left:6px}.wtree{right:6px}
+.wtree i{position:absolute;right:-6px;top:-8px;font-size:20px;font-style:normal;animation:wtw .9s ease-in-out infinite alternate}
+body.winter .header h1::after{content:' ❄️'}
+@media (prefers-reduced-motion:reduce){.wf{display:none}}
+/* ===== PROFIL ===== */
+.pro-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 10px 6px}
+.pava{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.45);background:#2a2350}
+.pava.ph{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1330}
+.pname{font-size:22px;font-weight:900;color:var(--gold2);margin-top:6px}
+.puser{font-size:14px;color:var(--muted)}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.pst{background:var(--glass);border:1px solid var(--gb);border-radius:20px;padding:12px 6px;text-align:center}
+.pst b{display:block;font-size:24px;color:var(--gold2)}.pst small{font-size:12px;color:var(--muted)}
+.ptitle{font-size:15px;font-weight:900;color:var(--gold2);margin:14px 4px 8px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--glass);border:1px solid var(--gb);border-radius:20px;margin-bottom:10px;font-weight:800;color:var(--txt);width:100%;text-align:left}
+.prow small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:2px}
+.prow b{color:var(--gold2)}
+.psw{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex:none;transition:background .2s}
+.psw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.psw.on{background:#3dbe7a}.psw.on::after{left:25px}
+.navava{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--gold2)}
+.navava.ph{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1330}
+@media (min-width:700px) and (orientation:landscape){
+ #screen-profile .page-content{max-width:760px;margin:0 auto}
+}
+
+/* ===== SO'Z IZLASH (mavzuni toping) ===== */
+.wf-card{--cs:68px;margin-top:6px;padding:14px;border-radius:30px;background:linear-gradient(#f6fffa,#e7f7ee);color:#12332a;box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.7)}
+.wf-theme{background:#fff;border-radius:22px;text-align:center;overflow:hidden;box-shadow:0 4px 14px rgba(20,90,60,.15);margin-top:8px}
+.wf-theme small{display:block;background:#d8f3e3;color:#16a34a;font-weight:900;letter-spacing:.2em;font-size:12px;padding:6px 0}
+.wf-theme b{display:block;font-size:24px;padding:9px 8px;color:#10261f}
+.wf-cur{min-height:44px;text-align:center;font-size:30px;font-weight:900;letter-spacing:.22em;margin:8px 0 0;color:#1d2a44;line-height:44px}
+.wf-board{position:relative;margin:6px auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.wf-board svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.wc{position:absolute;width:var(--cs);height:var(--cs);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--cs)*.46);color:#12332a;background:rgba(18,51,42,.06);transition:background .15s,transform .15s;pointer-events:none;z-index:1}
+.wc.d2{font-size:calc(var(--cs)*.34)}
+.wc.sel{background:#ffe08a;transform:scale(1.07)}
+.wc.ok{background:var(--fc)}
+.wc.hint{animation:wfh .6s ease-in-out 4}
+.wc.bad{animation:shake .4s;background:#ffb4b4}
+@keyframes wfh{50%{transform:scale(1.28);background:#ffd34d}}
+.wf-prog{text-align:center;font-weight:800;font-size:16px;color:#16a34a;margin-top:8px}
+.wf-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:10px 0 0}
+.wfw{display:flex;gap:3px}
+.wfw i{min-width:22px;height:26px;padding:0 2px;border-radius:6px;background:#d3e3da;font-style:normal;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;color:#12332a}
+.wfw.f i{background:var(--fc)}
+.wf-msg{text-align:center;font-weight:800;min-height:22px;margin-top:6px;color:#1d2a44}
+@media (min-width:700px) and (orientation:landscape){
+ #screen-words .page-content{padding:0 2vw 84px}
+ .wf-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:34px;align-content:start;padding:14px 26px}
+ .wf-l{grid-column:1;grid-row:1}.wf-b{grid-column:1;grid-row:2}.wf-r{grid-column:2;grid-row:1 / span 3;align-self:center}
+ .wf-theme b{font-size:min(4vh,34px)}.wf-cur{font-size:min(5vh,42px)}
+ .wf-prog{font-size:min(2.6vh,21px)}
+ .wfw i{min-width:30px;height:36px;font-size:20px}
+}
+
+/* ===== ARQON TORTISH (2 jamoa, so'z izlash) ===== */
+.tg-card{margin-top:6px;padding:10px;border-radius:26px;background:linear-gradient(#f6fffa,#e7f7ee);color:#12332a;box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.7);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.tg-top{grid-column:1 / -1}
+#tgScene{display:block;width:100%;height:auto;border-radius:18px;margin-top:8px;box-shadow:0 4px 14px rgba(20,90,60,.25)}
+.tg-stat{text-align:center;font-weight:900;margin-top:8px;font-size:16px;min-height:22px}
+.tg-p{min-width:0;border-radius:20px;background:#fff;border:3px solid var(--tc);padding:8px 6px 10px;text-align:center}
+.tg-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:900;font-size:14px;color:var(--tc)}
+.tg-hd b{background:var(--tc);color:#fff;border-radius:999px;min-width:26px;padding:0 9px;line-height:24px}
+.tg-th{font-size:12px;font-weight:800;color:#5a6b63;margin:3px 0 0}
+.tg-cur{min-height:26px;font-size:18px;font-weight:900;letter-spacing:.1em;color:#1d2a44;line-height:26px;margin-top:2px}
+.tg-p .wf-board{margin:4px auto}
+.tg-sl{margin:6px 0 0!important;gap:4px 8px!important}
+.tg-sl .wfw i{min-width:14px;height:18px;font-size:11px;padding:0 1px;border-radius:4px}
+.tg-bt{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.tg-bt button{border:0;border-radius:14px;padding:8px 12px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(#ffb347,#ff8c42);box-shadow:0 3px 0 #c9651d;touch-action:manipulation}
+.tg-bt button+button{background:linear-gradient(#c4a1ff,#9b7bff);box-shadow:0 3px 0 #6b4fcc}
+.tg-bt button.dis{opacity:.45;pointer-events:none}
+.tg-p.fin .wf-board{opacity:.35}
+@media (min-width:700px) and (orientation:landscape){
+ #screen-tug .page-content{padding:0 1.5vw 84px}
+ .tg-card{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr) minmax(0,1fr);padding:12px 16px;gap:18px}
+ .tg-top{grid-column:2;grid-row:1}
+ #tgP0{grid-column:1;grid-row:1}#tgP1{grid-column:3;grid-row:1}
+ .tg-hd{font-size:min(3.2vh,26px)}.tg-hd b{line-height:min(4vh,34px);min-width:min(4.4vh,38px);font-size:min(3vh,24px)}
+ .tg-th{font-size:min(2.5vh,19px)}
+ .tg-cur{font-size:min(4.2vh,34px);min-height:min(5.4vh,44px);line-height:min(5.4vh,44px)}
+ .tg-sl .wfw i{min-width:22px;height:28px;font-size:16px}
+ .tg-bt button{font-size:min(2.8vh,22px);padding:min(1.2vh,10px) min(2.4vh,22px)}
+ .tg-stat{font-size:min(3vh,24px)}
+}
 </style>
 </head>
 <body>
@@ -480,6 +655,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 <!-- HOME -->
 <div id="screen-home" class="screen active">
   <div class="header">
+    <button class="boardtoggle" id="boardBtn" onclick="toggleBoard()" aria-label="Elektron doska rejimi" title="Elektron doska rejimi">🖥️</button>
     <button class="contact" onclick="openContact()">👩‍🏫 Tarbiyachi bilan bog'lanish</button>
     <div class="cloud c1"></div><div class="cloud c2"></div>
     <h1>Mitti tabassumlar</h1>
@@ -493,7 +669,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
     </div>
     <div class="card big" style="background:linear-gradient(135deg,#5fcf6b,#2c9a4a)" onclick="showScreen('ny')">
       <span class="ico">✨</span>
-      <div><b>Yangi o'yinlar</b><small>Sabzilar, yolka, paypoq, raketa, vagon, so'z yozish</small></div>
+      <div><b>Boshlang'ich sinflar uchun</b><small>Sabzilar, yolka, paypoq, raketa, vagon, so'z yozish, so'z izlash, arqon tortish (2 jamoa)</small></div>
     </div>
   </div>
 </div>
@@ -531,7 +707,7 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 <div id="screen-ny" class="screen">
   <button class="back-btn" onclick="goBack()">‹ Orqaga</button>
   <div class="page-content">
-    <div class="title">✨ Yangi o'yinlar</div>
+    <div class="title">✨ Boshlang'ich sinflar uchun</div>
     <div class="grid">
       <button class="cat" style="--c:#ff9a3c" onclick="g2start('veg')"><span class="ic">🥕</span><span class="nm" style="font-size:17px">Sabzilar</span></button>
       <button class="cat" style="--c:#3dbe7a" onclick="g2start('tree')"><span class="ic">🎄</span><span class="nm" style="font-size:17px">Yolka</span></button>
@@ -539,6 +715,8 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
       <button class="cat" style="--c:#5b6cff" onclick="rkStart()"><span class="ic">🚀</span><span class="nm" style="font-size:17px">Raketa</span></button>
       <button class="cat" style="--c:#e8743b" onclick="trStart()"><span class="ic">🚂</span><span class="nm" style="font-size:15px">Yo'qolgan vagon</span></button>
       <button class="cat" style="--c:#2f9e6b" onclick="spOpen()"><span class="ic">🔤</span><span class="nm" style="font-size:16px">So'z yozish</span></button>
+      <button class="cat" style="--c:#14a38b" onclick="wfStart()"><span class="ic">🔍</span><span class="nm" style="font-size:16px">So'z izlash</span></button>
+      <button class="cat" style="--c:#e8743b" onclick="tgStart()"><span class="ic">🪢</span><span class="nm" style="font-size:16px">Arqon tortish</span></button>
     </div>
   </div>
 </div>
@@ -657,13 +835,16 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
   <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div style="flex:1"></div><button class="rst" onclick="restartGame()">🔄</button></div>
   <div class="page-content" style="padding-top:0">
     <div class="sp-card" id="spCard">
+      <div class="sp-l">
       <div class="sp-title"><span>🔤</span><div style="flex:1">So'zni to'g'ri yozing</div></div>
       <div class="sp-langs"><button id="spLgRu" onclick="spStart('ru')">🇷🇺 Ruscha</button><button id="spLgUz" onclick="spStart('uz')">🇺🇿 O'zbekcha</button></div>
       <div class="sp-langs sp-times"><button id="spTm60" onclick="spStart(undefined,60)">1 daq</button><button id="spTm120" onclick="spStart(undefined,120)">2 daq</button><button id="spTm300" onclick="spStart(undefined,300)">5 daq</button><button id="spTm0" onclick="spStart(undefined,0)">Vaqtsiz</button></div>
       <div class="sp-chips"><span class="sp-chip" id="spC1"></span><span class="sp-chip">✅ <b id="spOk">0</b></span><span class="sp-chip">💡 <b id="spH">3</b></span></div>
       <div class="sp-bar"><i id="spBar"></i></div>
-      <div class="sp-ask"><div class="sp-owl" data-ch="bunny"></div><div id="spMsg">Rasmdagi so'zni harflardan tering.</div></div>
       <div class="sp-pic" id="spPic" onclick="spSay()"><div id="spEmoji"></div><button class="sp-snd" id="spSndB" aria-label="Tinglash">🔊</button></div>
+      </div>
+      <div class="sp-r">
+      <div class="sp-ask"><div class="sp-owl" data-ch="bunny"></div><div id="spMsg">Rasmdagi so'zni harflardan tering.</div></div>
       <div class="sp-tiles" id="spTiles"></div>
       <div class="sp-slots" id="spSlots"></div>
       <div class="sp-btns">
@@ -672,9 +853,52 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
         <button class="sp-b p" onclick="spSkip()">⏭ O'tkazish</button>
         <button class="sp-b g" onclick="spStart()">🔄 Qaytadan</button>
       </div>
+</div>
     </div>
   </div>
   <div class="rk-ov" id="spOv"></div>
+</div>
+
+<!-- SO'Z IZLASH -->
+<div id="screen-words" class="screen">
+  <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div style="flex:1"></div><button class="rst" onclick="restartGame()">🔄</button></div>
+  <div class="page-content" style="padding-top:0">
+    <div class="wf-card" id="wfCard">
+      <div class="wf-l">
+        <div class="sp-langs"><button id="wfLgRu" onclick="wfStart('ru')">🇷🇺 Ruscha</button><button id="wfLgUz" onclick="wfStart('uz')">🇺🇿 O'zbekcha</button></div>
+        <div class="wf-theme"><small>BUGUNGI MAVZU</small><b id="wfTheme"></b></div>
+        <div class="wf-cur" id="wfCur"></div>
+      </div>
+      <div class="wf-r"><div class="wf-board" id="wfBoard"><svg id="wfLines"></svg><div id="wfCells"></div></div></div>
+      <div class="wf-b">
+        <div class="wf-prog" id="wfProg"></div>
+        <div class="wf-msg" id="wfMsg"></div>
+        <div class="wf-slots" id="wfSlots"></div>
+        <div class="sp-btns" style="margin-top:14px">
+          <button class="sp-b o" id="wfBH" onclick="wfHint()"><span>💡 Yordam (<span id="wfH">5</span>)</span></button>
+          <button class="sp-b p" onclick="wfSkip()">⏭ O'tkazish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rk-ov" id="wfOv"></div>
+</div>
+
+<!-- ARQON TORTISH (2 jamoa) -->
+<div id="screen-tug" class="screen">
+  <div class="gtop"><button class="back-btn" style="margin:0" onclick="goBack()">‹</button><div style="flex:1"></div><button class="rst" onclick="restartGame()">🔄</button></div>
+  <div class="page-content" style="padding-top:0">
+    <div class="tg-card" id="tgCard">
+      <div class="tg-top">
+        <div class="sp-langs"><button id="tgLgRu" onclick="tgStart('ru')">🇷🇺 Ruscha</button><button id="tgLgUz" onclick="tgStart('uz')">🇺🇿 O'zbekcha</button></div>
+        <svg id="tgScene" viewBox="0 0 400 210"></svg>
+        <div class="tg-stat" id="tgStat"></div>
+      </div>
+      <div class="tg-p" id="tgP0" style="--tc:#3b82f6"></div>
+      <div class="tg-p" id="tgP1" style="--tc:#ef4444"></div>
+    </div>
+  </div>
+  <div class="rk-ov" id="tgOv"></div>
 </div>
 
 <!-- TUGADI -->
@@ -692,6 +916,9 @@ body{color:var(--txt);background:#0b0817;background-image:radial-gradient(ellips
 <div id="screen-profile" class="screen">
   <div class="page-content" id="profile-content" style="padding-top:16px"></div>
 </div>
+
+<div id="wtop" aria-hidden="true"><div id="wgar"></div><div id="wsnow"></div></div>
+<div id="wcorner" aria-hidden="true"><div class="wsanta">🎅</div><div class="wtree">🎄<i>✨</i></div></div>
 
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="goHome()"><span class="icon">🏠</span>Bosh sahifa</button>
@@ -769,16 +996,7 @@ window.addEventListener('popstate', function() {
   if (navStack.length > 1) history.pushState({idx: navStack.length}, '', '');
 });
 
-// ---------- Profil ----------
-function renderProfile() {
-  var u = currentUser, name = u ? ((u.first_name || '') + (u.last_name ? ' ' + u.last_name : '')).trim() : 'Mehmon';
-  var el = document.getElementById('profile-content'); if (!el) return;
-  el.innerHTML = '<div class="pcard"><span style="font-size:44px">😊</span><div><div id="pn" style="font-size:20px"></div><div id="pu" style="font-size:13px;opacity:.6"></div></div></div>';
-  document.getElementById('pn').textContent = name || 'Mehmon';
-  document.getElementById('pu').textContent = u && u.username ? '@' + u.username : '';
-  try { var a = document.getElementById('nav-ava'); if (a && u && name) a.textContent = name.charAt(0).toUpperCase(); } catch(e) {}
-}
-renderProfile();
+// ---------- Profil ---------- (pastda: PROFIL bo'limi)
 
 // ============================================================
 // QO'SHIMCHA: bog'cha tarbiyachisi, belgilar, o'yinlar
@@ -1072,6 +1290,8 @@ function restartGame() {
   else if (document.getElementById('screen-rocket').classList.contains('active')) rkStart();
   else if (document.getElementById('screen-train').classList.contains('active')) trStart();
   else if (document.getElementById('screen-spell').classList.contains('active')) spStart();
+  else if (document.getElementById('screen-words').classList.contains('active')) wfStart();
+  else if (document.getElementById('screen-tug').classList.contains('active')) tgStart();
   else if (document.getElementById('screen-game').classList.contains('active')) startGame();
 }
 // ---------- Yolka sanoqlari ----------
@@ -2067,8 +2287,9 @@ function spRound() {
   spTiles = order.map(function (o) { return letters[o]; });
   letters.forEach(function () { spSlots.push(-1); spLock.push(false); });
   var em = document.getElementById('spEmoji'); em.textContent = w.e; em.classList.remove('in'); void em.offsetWidth; em.classList.add('in');
-  var n = letters.length, cols = n <= 6 ? n : Math.ceil(n / 2), card = document.getElementById('spCard'), W = document.getElementById('spTiles').parentNode.clientWidth - 28 || 300;
-  var ts = Math.max(30, Math.min(58, Math.floor((W - (cols - 1) * 8) / cols)));
+  var n = letters.length, cols = n <= 6 ? n : Math.ceil(n / 2), card = document.getElementById('spCard'), W = document.getElementById('spTiles').parentNode.clientWidth || 300;
+  var wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight, cap = wide ? Math.min(104, Math.floor(window.innerHeight * (n > 6 ? 0.085 : 0.115))) : 58;
+  var ts = Math.max(30, Math.min(cap, Math.floor((W - (cols - 1) * 8) / cols)));
   card.style.setProperty('--ts', ts + 'px');
   var mw = (cols * (ts + 8) - 8) + 'px'; document.getElementById('spTiles').style.maxWidth = mw; document.getElementById('spSlots').style.maxWidth = mw;
   spHud(); spDraw();
@@ -2218,6 +2439,600 @@ function spFinish(timeUp) {
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) spHidAt = Date.now(); else if (spHidAt && spSecs && spEnd) { spEnd += Date.now() - spHidAt; spHidAt = 0; }
 });
+
+// ============================================================
+// ELEKTRON DOSKA REJIMI
+// ============================================================
+var boardOn = false;
+try { boardOn = localStorage.getItem('mt_board') === '1'; } catch (e) {}
+function applyBoard() {
+  var wide = false; try { wide = window.matchMedia('(min-width:900px) and (orientation:landscape)').matches; } catch (e) {}
+  document.body.classList.toggle('board', boardOn); document.body.classList.toggle('wide', wide);
+  var b = document.getElementById('boardBtn'); if (b) b.classList.toggle('on', boardOn);
+}
+function mtToast(t) {
+  var e = document.createElement('div'); e.className = 'mt-toast'; e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2300);
+}
+function toggleBoard() {
+  boardOn = !boardOn; try { localStorage.setItem('mt_board', boardOn ? '1' : '0'); } catch (e) {}
+  applyBoard();
+  if (boardOn) {
+    try { if (tg && tg.requestFullscreen) { if (!tg.isFullscreen) tg.requestFullscreen(); } else if (!document.fullscreenElement) document.documentElement.requestFullscreen(); } catch (e) {}
+    try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
+  } else {
+    try { if (tg && tg.exitFullscreen) { if (tg.isFullscreen) tg.exitFullscreen(); } else if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+  mtToast(boardOn ? '🖥️ Elektron doska rejimi yoqildi' : 'Elektron doska rejimi o\'chirildi'); hap('light');
+}
+applyBoard(); window.addEventListener('resize', applyBoard);
+// ============================================================
+// QISHKI REJIM (girlyanda, qor, Santa, archa) — Musiqashunos kabi
+// ============================================================
+var winterPref = null; // null = avtomatik (1-dekabr ... 20-yanvar), '1' yoqilgan, '0' o'chirilgan
+try { winterPref = localStorage.getItem('mt_winter'); } catch (e) {}
+var winterBuilt = false;
+function winterAuto() { var d = new Date(), m = d.getMonth(), day = d.getDate(); return m === 11 || (m === 0 && day <= 20); }
+function winterOn() { return winterPref === '1' || (winterPref !== '0' && winterAuto()); }
+function buildGarland() {
+  var W = window.innerWidth, n = Math.max(4, Math.round(W / 96)), aw = W / n, sag = 13, cols = ['#ff4d4d', '#ffd23f', '#3ddc84', '#4dabff', '#ff7ad9'], wire = 'M0 4', bulbs = '', k = 0, a, j;
+  for (a = 0; a < n; a++) {
+    var x0 = a * aw; wire += 'Q' + (x0 + aw / 2).toFixed(1) + ' ' + (4 + 2 * sag) + ' ' + (x0 + aw).toFixed(1) + ' 4';
+    for (j = 1; j <= 4; j++) {
+      var t = j / 5, x = x0 + aw * t, y = 4 + 4 * sag * t * (1 - t), c = cols[k % cols.length];
+      bulbs += '<g class="wb wb' + (k % 4) + '" style="color:' + c + '"><circle cx="' + x.toFixed(1) + '" cy="' + (y + 13).toFixed(1) + '" r="9" fill="currentColor" opacity=".22"/><rect x="' + (x - 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="4" height="6" rx="1" fill="#2a2a33"/><ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 12).toFixed(1) + '" rx="4.2" ry="6" fill="currentColor"/><ellipse cx="' + (x - 1.4).toFixed(1) + '" cy="' + (y + 10).toFixed(1) + '" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>';
+      k++;
+    }
+  }
+  document.getElementById('wgar').innerHTML = '<svg viewBox="0 0 ' + W + ' 42" preserveAspectRatio="none"><path d="' + wire + '" fill="none" stroke="#2a2a33" stroke-width="1.8"/>' + bulbs + '</svg>';
+}
+function buildSnow() {
+  var box = document.getElementById('wsnow'), h = '', i, n = window.innerWidth > 900 ? 34 : 24;
+  for (i = 0; i < n; i++) {
+    var sz = 8 + Math.random() * 12, dur = 9 + Math.random() * 10;
+    h += '<div class="wf" style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + sz.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's;opacity:' + (0.55 + Math.random() * 0.4).toFixed(2) + '"><i style="animation-duration:' + (2.5 + Math.random() * 3).toFixed(1) + 's">' + (i % 3 ? '❄' : '•') + '</i></div>';
+  }
+  box.innerHTML = h;
+}
+function applyWinter() {
+  var on = winterOn(); document.body.classList.toggle('winter', on);
+  if (on && !winterBuilt) { winterBuilt = true; buildGarland(); buildSnow(); }
+}
+function toggleWinter() {
+  winterPref = winterOn() ? '0' : '1'; try { localStorage.setItem('mt_winter', winterPref); } catch (e) {}
+  applyWinter(); renderProfile(); hap('light');
+}
+var winterRT = 0;
+window.addEventListener('resize', function () { clearTimeout(winterRT); winterRT = setTimeout(function () { if (winterBuilt) buildGarland(); }, 250); });
+applyWinter();
+
+// ============================================================
+// PROFIL (Telegram rasmi, ism, statistika, sozlamalar)
+// ============================================================
+function mtLoad() { var o = {}; try { o = JSON.parse(localStorage.getItem('mt_stats') || '{}') || {}; } catch (e) {} o.g = o.g || {}; o.days = o.days || []; o.sec = o.sec || 0; return o; }
+function mtSave(o) { try { localStorage.setItem('mt_stats', JSON.stringify(o)); } catch (e) {} }
+function mtCount(key) {
+  var o = mtLoad(), d = new Date().toISOString().slice(0, 10);
+  o.g[key] = (o.g[key] || 0) + 1; if (o.days.indexOf(d) < 0) { o.days.push(d); if (o.days.length > 400) o.days.shift(); }
+  mtSave(o);
+}
+var mtSess = Date.now();
+function mtTime() { var o = mtLoad(), now = Date.now(); o.sec += Math.min(3 * 3600, Math.round((now - mtSess) / 1000)); mtSess = now; mtSave(o); }
+window.addEventListener('pagehide', mtTime);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') mtTime(); else mtSess = Date.now(); });
+(function () {
+  var w = function (name, keyFn) { var f = window[name]; if (typeof f !== 'function') return; window[name] = function () { try { mtCount(keyFn.apply(null, arguments)); } catch (e) {} return f.apply(this, arguments); }; };
+  w('g2start', function (id) { return id || 'g2'; });
+  w('rkStart', function () { return 'rocket'; }); w('trStart', function () { return 'train'; }); w('spStart', function () { return 'spell'; }); w('startGame', function () { return 'cat'; });
+})();
+var MT_GAMES = [['veg', '🥕', 'Sabzilar'], ['tree', '🎄', 'Yolka'], ['shape', '🧦', 'Paypoq'], ['rocket', '🚀', 'Raketa'], ['train', '🚂', 'Yo\'qolgan vagon'], ['spell', '🔤', 'So\'z yozish'], ['words', '🔍', 'So\'z izlash'], ['tug', '🪢', 'Arqon tortish'], ['cat', '🎮', 'Boshqa o\'yinlar']];
+function renderProfile() {
+  var u = currentUser, name = u ? ((u.first_name || '') + (u.last_name ? ' ' + u.last_name : '')).trim() : '', el = document.getElementById('profile-content'); if (!el) return;
+  var st = mtLoad(), total = 0, k, rows = '';
+  for (k in st.g) total += st.g[k];
+  MT_GAMES.forEach(function (g) { if (st.g[g[0]]) rows += '<div class="prow"><span>' + g[1] + ' ' + g[2] + '</span><b>' + st.g[g[0]] + '</b></div>'; });
+  var min = Math.round((st.sec || 0) / 60);
+  el.innerHTML = '<div class="pro-top"><div id="pava"></div><div class="pname" id="pn"></div><div class="puser" id="pu"></div></div>' +
+    '<div class="pstats"><div class="pst"><b>' + total + '</b><small>o\'yin</small></div><div class="pst"><b>' + st.days.length + '</b><small>kun</small></div><div class="pst"><b>' + min + '</b><small>daqiqa</small></div></div>' +
+    '<div class="ptitle">⚙️ Sozlamalar</div>' +
+    '<button class="prow" onclick="toggleWinter()"><span>❄️ Qishki rejim<small>Qor, girlyanda, Santa va archa</small></span><span class="psw' + (winterOn() ? ' on' : '') + '"></span></button>' +
+    '<button class="prow" onclick="toggleBoard();renderProfile()"><span>🖥️ Elektron doska rejimi<small>Kichikroq kartalar, to\'liq ekran</small></span><span class="psw' + (boardOn ? ' on' : '') + '"></span></button>' +
+    '<button class="prow" onclick="openContact()"><span>👩‍🏫 Tarbiyachi bilan bog\'lanish</span><span>›</span></button>' +
+    (rows ? '<div class="ptitle">🎮 O\'ynalgan o\'yinlar</div>' + rows : '');
+  var ini = (name || 'M').charAt(0).toUpperCase(), photo = u && u.photo_url;
+  function ava(cls, size) {
+    if (photo) { var im = document.createElement('img'); im.className = cls; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = function () { var d = document.createElement('div'); d.className = cls + ' ph'; d.textContent = ini; im.replaceWith(d); }; im.src = photo; return im; }
+    var d = document.createElement('div'); d.className = cls + ' ph'; d.textContent = ini; return d;
+  }
+  document.getElementById('pava').appendChild(ava('pava'));
+  document.getElementById('pn').textContent = name || 'Mehmon';
+  document.getElementById('pu').textContent = u && u.username ? '@' + u.username : (u && u.id ? 'ID: ' + u.id : '');
+  try { var a = document.getElementById('nav-ava'); if (a) { a.textContent = ''; a.appendChild(ava('navava')); } } catch (e) {}
+}
+renderProfile();
+
+// ============================================================
+// SO'Z IZLASH — harflar to'ridan mavzudagi so'zlarni toping
+// ============================================================
+var WF_UZ = [
+ ['Mevalar', ['olma', 'nok', 'uzum', 'anor', 'gilos', 'limon', 'banan', 'qovun', 'anjir', 'tarvuz']],
+ ['Hayvonlar', ['it', 'ot', 'fil', 'sher', 'ayiq', 'ilon', 'tulki', 'sigir', 'tovuq', 'baliq', 'echki', "bo'ri", "qo'y"]],
+ ['Sabzavotlar', ['sabzi', 'piyoz', 'karam', 'qovoq', 'turp', "no'xat", 'loviya']],
+ ['Oila', ['ona', 'ota', 'aka', 'uka', 'opa', 'buvi', 'bobo', 'bola', 'qiz', 'singil', "o'g'il"]],
+ ['Ranglar', ['qizil', 'sariq', 'yashil', "ko'k", 'oq', 'qora', 'pushti']],
+ ['Maktab', ['kitob', 'qalam', 'daftar', 'sinf', 'dars', 'parta', 'doska', 'ruchka', "o'qish", 'xat']],
+ ['Tabiat', ['gul', "tog'", 'suv', 'bulut', 'daryo', 'quyosh', 'yulduz', 'barg', 'qor', 'oy']],
+ ['Ovqat', ['non', 'sut', 'suv', 'tuxum', 'asal', 'choy', "go'sht", 'palov', "sho'rva", 'qand']],
+ ['Tana a\'zolari', ['bosh', "qo'l", 'oyoq', "ko'z", 'burun', 'quloq', 'tish', 'soch', "og'iz", 'yurak']],
+ ['Transport', ['kema', 'taksi', 'arava', 'qayiq', 'poyezd', 'mashina']],
+ ['Kiyim', ["ko'ylak", 'shim', 'etik', 'qalpoq', 'paypoq', 'sharf']]
+];
+var WF_RU = [
+ ['Фрукты', ['груша', 'дыня', 'вишня', 'слива', 'лимон', 'банан', 'киви', 'персик', 'манго', 'арбуз', 'яблоко']],
+ ['Животные', ['кот', 'лев', 'лиса', 'волк', 'слон', 'заяц', 'мышь', 'рыба', 'кошка', 'собака', 'корова']],
+ ['Овощи', ['лук', 'репа', 'тыква', 'перец', 'редис', 'горох', 'свёкла']],
+ ['Семья', ['мама', 'папа', 'дед', 'брат', 'сын', 'дочь', 'дядя', 'тётя', 'сестра']],
+ ['Школа', ['книга', 'ручка', 'парта', 'класс', 'доска', 'урок', 'мел', 'пенал']],
+ ['Транспорт', ['поезд', 'лодка', 'такси', 'метро', 'ракета', 'авто', 'паром']],
+ ['Природа', ['лес', 'луна', 'снег', 'река', 'гора', 'небо', 'дождь', 'ветер', 'звезда', 'солнце', 'радуга', 'облако']],
+ ['Еда', ['суп', 'хлеб', 'сыр', 'мясо', 'каша', 'мёд', 'сок', 'чай', 'рис', 'торт', 'пицца', 'булка']],
+ ['Тело', ['нос', 'рот', 'глаз', 'рука', 'нога', 'ухо', 'зуб', 'голова', 'палец', 'спина']],
+ ['Цвета', ['белый', 'синий', 'серый', 'чёрный', 'жёлтый']]
+];
+var WF_PLAN = [[9, 2], [12, 3], [12, 3], [16, 4], [15, 3], [20, 4]];
+var WF_DIM = {9: [3, 3], 12: [3, 4], 15: [3, 5], 16: [4, 4], 20: [4, 5]};
+var WF_COL = ['#b9ecc9', '#bfe3ff', '#ffd9b8', '#e5ccff'];
+var wfLang = 'uz', wfLv = 0, wfHintsUsed = 0, wfHintsLeft = 5, wfTok = 0, wfP = null, wfPath = [], wfBusy = true, wfInit = false, wfThemes = {}, wfDrag = false;
+
+function wfAlive(tok) { return tok === wfTok && document.getElementById('screen-words').classList.contains('active'); }
+function wfD(t) { return t.toUpperCase().replace("'", 'ʻ'); }
+function wfNb(c, rows, cols) { var r = Math.floor(c / cols), q = c % cols, o = []; if (r > 0) o.push(c - cols); if (r < rows - 1) o.push(c + cols); if (q > 0) o.push(c - 1); if (q < cols - 1) o.push(c + 1); return o; }
+function wfTile(rows, cols, toks) {
+  var N = rows * cols, nodes = 0, LIM = 40000, free = [], paths = new Array(toks.length), i;
+  var order = toks.map(function (t, k) { return k; }).sort(function (a, b) { return toks[b].length - toks[a].length || Math.random() - 0.5; });
+  for (i = 0; i < N; i++) free.push(true);
+  function compsOk(remMin) {
+    var seen = {}, c;
+    for (c = 0; c < N; c++) if (free[c] && !seen[c]) {
+      var st = [c], sz = 0; seen[c] = 1;
+      while (st.length) { var x = st.pop(); sz++; wfNb(x, rows, cols).forEach(function (y) { if (free[y] && !seen[y]) { seen[y] = 1; st.push(y); } }); }
+      if (sz < remMin) return false;
+    }
+    return true;
+  }
+  function place(wi) {
+    if (wi === order.length) return true;
+    if (++nodes > LIM) return false;
+    var w = order[wi], L = toks[w].length, starts = [], c, path = [], remMin = 0;
+    for (c = 0; c < N; c++) if (free[c]) starts.push(c);
+    shuffle(starts);
+    if (wi + 1 < order.length) remMin = Math.min.apply(null, order.slice(wi + 1).map(function (k) { return toks[k].length; }));
+    function walk(c) {
+      path.push(c); free[c] = false;
+      if (path.length === L) { if (compsOk(remMin)) { paths[w] = path.slice(); if (place(wi + 1)) return true; } }
+      else { var n = shuffle(wfNb(c, rows, cols)); for (var k = 0; k < n.length; k++) if (free[n[k]] && walk(n[k])) return true; }
+      path.pop(); free[c] = true; return false;
+    }
+    for (var s = 0; s < starts.length; s++) { if (walk(starts[s])) return true; if (nodes > LIM) return false; }
+    return false;
+  }
+  if (!place(0)) return null;
+  var letters = new Array(N);
+  toks.forEach(function (t, k) { paths[k].forEach(function (c, j) { letters[c] = t[j]; }); });
+  return {letters: letters, paths: paths};
+}
+function wfCanSolve(rem, free, letters, rows, cols) {
+  if (!rem.length) return true;
+  var t = rem[0], rest = rem.slice(1), N = free.length, c;
+  function walk(c, k, used) {
+    used.push(c);
+    if (k === t.length - 1) { var f2 = free.slice(); used.forEach(function (u) { f2[u] = false; }); if (wfCanSolve(rest, f2, letters, rows, cols)) return true; }
+    else { var n = wfNb(c, rows, cols); for (var q = 0; q < n.length; q++) if (free[n[q]] && used.indexOf(n[q]) < 0 && letters[n[q]] === t[k + 1] && walk(n[q], k + 1, used)) return true; }
+    used.pop(); return false;
+  }
+  for (c = 0; c < N; c++) if (free[c] && letters[c] === t[0] && walk(c, 0, [])) return true;
+  return false;
+}
+function wfMake(cells, k) {
+  var all = wfLang === 'uz' ? WF_UZ : WF_RU, dim = WF_DIM[cells], th = shuffle(all.slice()).sort(function (a, b) { return (wfThemes[a[0]] ? 1 : 0) - (wfThemes[b[0]] ? 1 : 0); }), i, tries;
+  for (i = 0; i < th.length; i++) {
+    var words = th[i][1], toks = words.map(function (w) { return spTokens(w, wfLang); });
+    for (tries = 0; tries < 70; tries++) {
+      var idx = shuffle(words.map(function (_, j) { return j; })).slice(0, k), sum = 0;
+      idx.forEach(function (j) { sum += toks[j].length; });
+      if (sum !== cells) continue;
+      var tk = idx.map(function (j) { return toks[j]; }), res = wfTile(dim[1], dim[0], tk);
+      if (res) return {theme: th[i][0], words: idx.map(function (j) { return words[j]; }), toks: tk, letters: res.letters, paths: res.paths, cols: dim[0], rows: dim[1]};
+    }
+  }
+  return null;
+}
+function wfHud() { document.getElementById('wfH').textContent = wfHintsLeft; document.getElementById('wfBH').classList.toggle('dis', wfHintsLeft <= 0); }
+function wfMsg(t) { document.getElementById('wfMsg').innerHTML = t || ''; }
+function wfStart(lang) {
+  wfInitOnce(); if (lang) wfLang = lang;
+  trCtx(); wfTok++; wfLv = 0; wfHintsUsed = 0; wfHintsLeft = 5; wfThemes = {};
+  document.getElementById('wfOv').className = 'rk-ov'; document.getElementById('wfOv').innerHTML = '';
+  document.getElementById('wfLgRu').classList.toggle('on', wfLang === 'ru'); document.getElementById('wfLgUz').classList.toggle('on', wfLang === 'uz');
+  showScreen('words'); wfLevel();
+}
+function wfLevel() {
+  var plan = WF_PLAN[wfLv], p = null, n = 0;
+  while (!p && n++ < 6) p = wfMake(plan[0], plan[1]);
+  if (!p) { wfLv++; if (wfLv >= WF_PLAN.length) { wfFinish(); return; } wfLevel(); return; }
+  wfThemes[p.theme] = 1; wfP = p; wfP.found = p.words.map(function () { return false; }); wfP.owner = p.letters.map(function () { return -1; });
+  wfPath = []; wfBusy = false; wfMsg('');
+  document.getElementById('wfTheme').textContent = p.theme; document.getElementById('wfCur').textContent = '';
+  wfHud(); wfLayout(); wfDraw(); wfSlots(); wfProg();
+}
+function wfLayout() {
+  var p = wfP; if (!p) return;
+  var card = document.getElementById('wfCard'), wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight, cw = card.clientWidth || 340, cs, gap;
+  if (wide) cs = Math.max(48, Math.min(120, Math.floor((window.innerHeight - 190) / p.rows / 1.12), Math.floor(cw * 0.46 / p.cols / 1.1)));
+  else cs = Math.max(44, Math.min(76, Math.floor((cw - 28) / p.cols / 1.12)));
+  gap = Math.round(cs * 0.12); wfP.cs = cs; wfP.gap = gap;
+  var W = p.cols * cs + (p.cols - 1) * gap, H = p.rows * cs + (p.rows - 1) * gap, b = document.getElementById('wfBoard'), svg = document.getElementById('wfLines');
+  card.style.setProperty('--cs', cs + 'px'); b.style.width = W + 'px'; b.style.height = H + 'px';
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var h = '', c;
+  for (c = 0; c < p.letters.length; c++) { var r = Math.floor(c / p.cols), q = c % p.cols; h += '<div class="wc' + (p.letters[c].length > 1 ? ' d2' : '') + '" data-c="' + c + '" style="left:' + (q * (cs + gap)) + 'px;top:' + (r * (cs + gap)) + 'px">' + wfD(p.letters[c]) + '</div>'; }
+  document.getElementById('wfCells').innerHTML = h;
+}
+function wfCenter(c) { var p = wfP, r = Math.floor(c / p.cols), q = c % p.cols; return [q * (p.cs + p.gap) + p.cs / 2, r * (p.cs + p.gap) + p.cs / 2]; }
+function wfLine(path, color, op) {
+  if (path.length < 2) return '';
+  var d = path.map(function (c, i) { var xy = wfCenter(c); return (i ? 'L' : 'M') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1); }).join('');
+  return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (wfP.cs * 0.34).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + op + '"/>';
+}
+function wfDraw() {
+  var p = wfP; if (!p) return;
+  var cells = document.getElementById('wfCells').children, i, lines = '';
+  for (i = 0; i < cells.length; i++) {
+    var o = p.owner[i], el = cells[i];
+    el.classList.toggle('ok', o >= 0); el.classList.toggle('sel', wfPath.indexOf(i) >= 0);
+    if (o >= 0) el.style.setProperty('--fc', WF_COL[o % WF_COL.length]); else el.style.removeProperty('--fc');
+  }
+  p.paths.forEach(function (pt, k) { if (p.found[k]) lines += wfLine(pt, WF_COL[k % WF_COL.length], 1); });
+  lines += wfLine(wfPath, '#ffe08a', 1);
+  document.getElementById('wfLines').innerHTML = lines;
+  document.getElementById('wfCur').textContent = wfPath.map(function (c) { return wfD(p.letters[c]); }).join('');
+}
+function wfSlots() {
+  var p = wfP;
+  document.getElementById('wfSlots').innerHTML = p.words.map(function (w, k) {
+    var f = p.found[k]; return '<div class="wfw' + (f ? ' f' : '') + '" style="--fc:' + WF_COL[k % WF_COL.length] + '">' + p.toks[k].map(function (t) { return '<i>' + (f ? wfD(t) : '') + '</i>'; }).join('') + '</div>';
+  }).join('');
+}
+function wfProg() {
+  var p = wfP, n = p.found.filter(Boolean).length;
+  document.getElementById('wfProg').textContent = 'Daraja ' + (wfLv + 1) + '/' + WF_PLAN.length + ' · ' + n + ' / ' + p.words.length + ' ta so\'z topildi';
+}
+function wfCellAt(e) {
+  var p = wfP, r = document.getElementById('wfBoard').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c, best = -1;
+  for (c = 0; c < p.letters.length; c++) { var xy = wfCenter(c), dx = x - xy[0], dy = y - xy[1]; if (dx * dx + dy * dy <= Math.pow(p.cs * 0.52, 2)) { best = c; break; } }
+  return best;
+}
+function wfMove(c) {
+  var p = wfP, L = wfPath.length;
+  if (c < 0 || p.owner[c] >= 0) return;
+  if (L >= 2 && wfPath[L - 2] === c) { wfPath.pop(); wfDraw(); return; }
+  if (wfPath.indexOf(c) >= 0) return;
+  if (L === 0 || wfNb(wfPath[L - 1], p.rows, p.cols).indexOf(c) >= 0) { wfPath.push(c); trTone(420 + wfPath.length * 55, 420 + wfPath.length * 55, 0.09, 'sine', 0.11); wfDraw(); }
+}
+function wfEnd() {
+  if (!wfDrag) return; wfDrag = false;
+  var p = wfP, path = wfPath.slice(), str = path.map(function (c) { return p.letters[c]; }).join(''), tok = wfTok;
+  if (path.length < 2) { wfPath = []; wfDraw(); return; }
+  var wi = -1; p.words.forEach(function (w, k) { if (!p.found[k] && p.toks[k].join('') === str) wi = k; });
+  if (wi >= 0) {
+    var free = p.owner.map(function (o) { return o < 0; }); path.forEach(function (c) { free[c] = false; });
+    var rest = []; p.toks.forEach(function (t, k) { if (!p.found[k] && k !== wi) rest.push(t); });
+    if (wfCanSolve(rest, free, p.letters, p.rows, p.cols)) {
+      p.found[wi] = true; path.forEach(function (c) { p.owner[c] = wi; }); p.paths[wi] = path; wfPath = [];
+      [523, 659, 784].forEach(function (f, i) { trTone(f, f, 0.2, 'triangle', 0.2, i * 0.09); }); hap('success');
+      if (wfLang === 'ru') say(p.words[wi]);
+      wfMsg(RK_OK[Math.floor(Math.random() * RK_OK.length)]); wfDraw(); wfSlots(); wfProg();
+      if (p.found.every(Boolean)) wfDone();
+      return;
+    }
+    wfMsg("Bu yo'l boshqa so'zga xalaqit beradi. Boshqa yo'ldan urinib ko'ring 🙂");
+  } else wfMsg(p.words.some(function (w, k) { return p.found[k] && p.toks[k].join('') === str; }) ? 'Bu so\'z allaqachon topilgan ✅' : "Bunday so'z yo'q. Yana urinib ko'ring 💪");
+  trSndWrong(); hap('error');
+  var cells = document.getElementById('wfCells').children; path.forEach(function (c) { cells[c].classList.add('bad'); });
+  setTimeout(function () { if (!wfAlive(tok)) return; path.forEach(function (c) { cells[c].classList.remove('bad'); }); }, 450);
+  wfPath = []; wfDraw();
+}
+function wfDone() {
+  wfBusy = true; var tok = wfTok; spSnd('ok'); wfConfetti();
+  wfMsg('Daraja tugadi! 🎉');
+  setTimeout(function () { if (!wfAlive(tok)) return; wfLv++; if (wfLv >= WF_PLAN.length) wfFinish(); else wfLevel(); }, 1800);
+}
+function wfSkip() { if (wfBusy) return; wfLv++; if (wfLv >= WF_PLAN.length) wfFinish(); else wfLevel(); }
+function wfHint() {
+  if (wfBusy || wfHintsLeft <= 0) return;
+  var p = wfP, un = []; p.found.forEach(function (f, k) { if (!f) un.push(k); }); if (!un.length) return;
+  var k = un[Math.floor(Math.random() * un.length)], c = p.paths[k][0], el = document.getElementById('wfCells').children[c];
+  wfHintsLeft--; wfHintsUsed++; wfHud(); spSnd('hint'); el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint');
+  wfMsg('💡 «' + p.theme + '» mavzusidagi so\'z shu harfdan boshlanadi');
+}
+function wfConfetti() {
+  var b = document.getElementById('wfBoard'), em = ['⭐', '✨', '🎉', '🌟', '🎈'];
+  for (var i = 0; i < 14; i++) {
+    var e = document.createElement('div'); e.className = 'tr-conf'; e.textContent = em[i % em.length];
+    e.style.cssText = 'left:' + (10 + Math.random() * 80) + '%;top:' + (30 + Math.random() * 40) + '%;--dx:' + ((Math.random() - 0.5) * 140) + 'px;--dy:' + (-50 - Math.random() * 110) + 'px';
+    b.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 1200); })(e);
+  }
+}
+function wfFinish() {
+  wfBusy = true; var st = wfHintsUsed <= 1 ? 3 : wfHintsUsed <= 3 ? 2 : 1, ov = document.getElementById('wfOv');
+  ov.innerHTML = '<div class="rk-ovbox"><div class="ch" style="margin:0 auto 6px;width:120px;height:130px">' + CH.bear + '</div><div style="font-size:42px;letter-spacing:6px">' + '⭐'.repeat(st) + '</div>' +
+    '<div class="rk-ovt" style="margin-top:8px">Barakalla!</div><div style="margin-bottom:16px">Hamma darajalarni yechdingiz 🔍</div>' +
+    '<button class="play" onclick="wfStart()">🔁 Yana o\'ynaymiz</button><button class="btn2" style="margin-top:10px" onclick="goHome()">🏠 Bosh sahifa</button></div>';
+  ov.className = 'rk-ov show'; spSnd('ok'); if (wfLang === 'ru') say('Молодец!'); hap('success');
+}
+function wfInitOnce() {
+  if (wfInit) return; wfInit = true;
+  var b = document.getElementById('wfBoard');
+  b.addEventListener('pointerdown', function (e) {
+    if (wfBusy || !wfP) return; var c = wfCellAt(e); if (c < 0 || wfP.owner[c] >= 0) return;
+    e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} trCtx();
+    wfDrag = true; wfPath = []; wfMove(c); wfMsg('');
+  });
+  b.addEventListener('pointermove', function (e) { if (!wfDrag) return; wfMove(wfCellAt(e)); });
+  b.addEventListener('pointerup', wfEnd); b.addEventListener('pointercancel', wfEnd);
+  window.addEventListener('resize', function () { if (wfP && document.getElementById('screen-words').classList.contains('active')) { wfLayout(); wfDraw(); } });
+}
+(function () { var f = window.wfStart; window.wfStart = function () { try { mtCount('words'); } catch (e) {} return f.apply(this, arguments); }; })();
+
+// ============================================================
+// ARQON TORTISH — ikki jamoa so'z izlaydi, arqon g'olib tomonga tortiladi
+// ============================================================
+var TG_N = 5, TG_STEP = 14;
+var TG_PLAN = [[9, 2], [12, 3], [12, 3], [15, 3], [15, 3], [18, 4]];
+WF_DIM[18] = [3, 6];
+var TG_NAME = ['🔵 Ko\'k jamoa', '🔴 Qizil jamoa'];
+var TG_COL = [['#bfdbfe', '#c7d2fe', '#a5f3fc', '#ddd6fe'], ['#fecaca', '#fed7aa', '#fbcfe8', '#fde68a']];
+var tgLang = 'uz', tgPos = 0, tgTok = 0, tgT = [null, null], tgLevels = [], tgThemes = {}, tgInit = false, tgOver = false;
+var tgAnim = {sh: 0, aL: 10, aR: 10, raf: 0};
+
+function tgAlive(tok) { return tok === tgTok && document.getElementById('screen-tug').classList.contains('active'); }
+function tgKidSvg(shirt, pants, hair, girl) {
+  return '<g stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M0 -30L-14 -3" stroke="' + pants + '" stroke-width="10" fill="none"/><ellipse cx="-17" cy="-1" rx="9" ry="4.5" fill="#2b2b35"/>' +
+    '<path d="M2 -30L14 -3" stroke="' + pants + '" stroke-width="10" fill="none"/><ellipse cx="18" cy="-1" rx="9" ry="4.5" fill="#2b2b35"/>' +
+    '<path d="M-9 -29L9 -29L11 -60L-7 -60Z" fill="' + shirt + '" stroke="' + shirt + '" stroke-width="4"/><path d="M-8 -44L10 -44" stroke="#fff" stroke-width="3" opacity=".55"/>' +
+    (girl ? '<ellipse cx="-10" cy="-64" rx="5" ry="10" fill="' + hair + '" transform="rotate(18 -10 -64)"/>' : '') +
+    '<circle cx="4" cy="-72" r="11" fill="#f6cfa3"/><path d="M-7 -73Q4 -89 15 -73Q6 -79 -7 -73Z" fill="' + hair + '"/>' +
+    '<circle cx="9" cy="-72" r="1.8" fill="#222"/><path d="M6 -67Q10 -63 13.5 -68" stroke="#b4443a" stroke-width="1.7" fill="none"/>' +
+    '<path d="M3 -56L35 -52" stroke="#f6cfa3" stroke-width="7" fill="none"/><path d="M3 -56L15 -54.5" stroke="' + shirt + '" stroke-width="10" fill="none"/><circle cx="35" cy="-52" r="5" fill="#f6cfa3"/></g>';
+}
+function tgBuildScene() {
+  var hills = '<path d="M0 150Q60 105 130 140T260 130T400 145V170H0Z" fill="#8fd17a"/><path d="M0 160Q90 130 190 155T400 150V175H0Z" fill="#5fbf55"/>';
+  var cl = '<g fill="#fff" opacity=".95"><ellipse cx="70" cy="34" rx="26" ry="9"/><ellipse cx="88" cy="28" rx="16" ry="9"/><ellipse cx="310" cy="48" rx="28" ry="9"/><ellipse cx="330" cy="42" rx="16" ry="9"/></g>';
+  var x1 = 200 - TG_N * TG_STEP, x2 = 200 + TG_N * TG_STEP;
+  var ground = '<rect x="0" y="168" width="400" height="42" fill="url(#tgg)"/><path d="M0 170H400" stroke="#4b9a42" stroke-width="3"/>' +
+    '<path d="M200 172V208" stroke="#fff" stroke-width="3" stroke-dasharray="6 5" opacity=".9"/>' +
+    '<g><rect x="' + (x1 - 2) + '" y="118" width="4" height="56" fill="#3b82f6"/><path d="M' + (x1 + 2) + ' 118l16 7-16 7z" fill="#3b82f6"/>' +
+    '<rect x="' + (x2 - 2) + '" y="118" width="4" height="56" fill="#ef4444"/><path d="M' + (x2 - 2) + ' 118l-16 7 16 7z" fill="#ef4444"/></g>';
+  document.getElementById('tgScene').innerHTML = '<defs><linearGradient id="tgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ff"/><stop offset="1" stop-color="#dff3ff"/></linearGradient><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7acb62"/><stop offset="1" stop-color="#4e9f45"/></linearGradient></defs>' +
+    '<rect width="400" height="210" fill="url(#tgs)"/><circle cx="360" cy="30" r="16" fill="#ffe27a"/>' + cl + hills + ground +
+    '<path id="tgRopeB" fill="none" stroke="#8a5a2b" stroke-width="5.5" stroke-linecap="round"/><path id="tgRopeT" fill="none" stroke="#e2bd85" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>' +
+    '<g id="tgKL">' + tgKidSvg('#3b82f6', '#1e3a8a', '#4a2c17', false) + '</g><g id="tgKR">' + tgKidSvg('#ef4444', '#7f1d1d', '#2b1b12', true) + '</g>' +
+    '<g id="tgFlag"><circle r="4" fill="#7a4a1f"/><path d="M0 3L9 13L0 23L-9 13Z" fill="#e11d48"/><path d="M0 3L0 23" stroke="#9f1239" stroke-width="1"/></g>';
+  tgAnim.sh = 0; tgAnim.aL = 10; tgAnim.aR = 10; tgSceneSet(0, 10, 10);
+}
+function tgSceneSet(sh, aL, aR) {
+  var rad = Math.PI / 180, hx = 35, hy = -52, y0 = 170;
+  function hand(a) { var t = -a * rad; return [hx * Math.cos(t) - hy * Math.sin(t), hx * Math.sin(t) + hy * Math.cos(t)]; }
+  var hl = hand(aL), hr = hand(aR), bl = 95 + sh, br = 305 + sh, x1 = bl + hl[0], y1 = y0 + hl[1], x2 = br - hr[0], y2 = y0 + hr[1], mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  var d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + (my + 9).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+  var q = function (id) { return document.getElementById(id); };
+  if (!q('tgKL')) return;
+  q('tgKL').setAttribute('transform', 'translate(' + bl.toFixed(1) + ' ' + y0 + ') rotate(' + (-aL).toFixed(1) + ')');
+  q('tgKR').setAttribute('transform', 'translate(' + br.toFixed(1) + ' ' + y0 + ') scale(-1 1) rotate(' + (-aR).toFixed(1) + ')');
+  q('tgRopeB').setAttribute('d', d); q('tgRopeT').setAttribute('d', d);
+  q('tgFlag').setAttribute('transform', 'translate(' + mx.toFixed(1) + ' ' + (my + 4.5).toFixed(1) + ')');
+}
+function tgAngles(jerk) {
+  var a = Math.abs(tgPos), aL = tgPos < 0 ? 14 + 2 * a : (tgPos === 0 ? 10 : 8), aR = tgPos > 0 ? 14 + 2 * a : (tgPos === 0 ? 10 : 8);
+  if (jerk === 0) aL += 9; if (jerk === 1) aR += 9; return [aL, aR];
+}
+function tgTween(sh, aL, aR, ms) {
+  cancelAnimationFrame(tgAnim.raf);
+  var s0 = tgAnim.sh, l0 = tgAnim.aL, r0 = tgAnim.aR, t0 = performance.now();
+  function step(now) {
+    var k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    tgAnim.sh = s0 + (sh - s0) * e; tgAnim.aL = l0 + (aL - l0) * e; tgAnim.aR = r0 + (aR - r0) * e;
+    tgSceneSet(tgAnim.sh, tgAnim.aL, tgAnim.aR);
+    if (k < 1) tgAnim.raf = requestAnimationFrame(step);
+  }
+  tgAnim.raf = requestAnimationFrame(step);
+}
+function tgPullAnim(i) {
+  var ang = tgAngles(i), base = tgAngles(-1), tok = tgTok;
+  tgTween(tgPos * TG_STEP, ang[0], ang[1], 380);
+  setTimeout(function () { if (tgAlive(tok)) tgTween(tgPos * TG_STEP, base[0], base[1], 420); }, 400);
+}
+function tgStat() {
+  var t = document.getElementById('tgStat'), a = Math.abs(tgPos);
+  t.innerHTML = tgPos === 0 ? 'Arqon o\'rtada — kuchlar teng! ⚖️' : (tgPos < 0 ? TG_NAME[0] : TG_NAME[1]) + ' oldinda: ' + a + ' / ' + TG_N + ' qadam';
+  t.style.color = tgPos === 0 ? '#12332a' : (tgPos < 0 ? '#2563eb' : '#dc2626');
+}
+function tgStart(lang) {
+  tgInitOnce(); if (lang) tgLang = lang;
+  trCtx(); tgTok++; tgPos = 0; tgOver = false; tgLevels = []; tgThemes = {};
+  tgT = [0, 1].map(function () { return {lv: 0, p: null, path: [], drag: false, hints: 3, busy: true, found: 0, done: false}; });
+  document.getElementById('tgOv').className = 'rk-ov'; document.getElementById('tgOv').innerHTML = '';
+  document.getElementById('tgLgRu').classList.toggle('on', tgLang === 'ru'); document.getElementById('tgLgUz').classList.toggle('on', tgLang === 'uz');
+  tgBuildPanels(); tgBuildScene(); tgStat(); showScreen('tug');
+  tgLoad(0); tgLoad(1);
+}
+function tgBuildPanels() {
+  [0, 1].forEach(function (i) {
+    document.getElementById('tgP' + i).className = 'tg-p';
+    document.getElementById('tgP' + i).innerHTML = '<div class="tg-hd"><span>' + TG_NAME[i] + '</span><b id="tgS' + i + '">0</b></div><div class="tg-th" id="tgTh' + i + '"></div><div class="tg-cur" id="tgC' + i + '"></div>' +
+      '<div class="wf-board" id="tgB' + i + '"><svg id="tgL' + i + '"></svg><div id="tgCe' + i + '"></div></div><div class="wf-slots tg-sl" id="tgSl' + i + '"></div>' +
+      '<div class="tg-bt"><button id="tgBH' + i + '" onclick="tgHint(' + i + ')">💡 <span id="tgH' + i + '">3</span></button><button onclick="tgSkip(' + i + ')">⏭</button></div>';
+    tgBind(i);
+  });
+}
+function tgGetLevel(lv) {
+  if (tgLevels[lv] !== undefined) return tgLevels[lv];
+  var plan = TG_PLAN[lv], sl = wfLang, st = wfThemes, base = null, n = 0;
+  wfLang = tgLang; wfThemes = tgThemes;
+  while (!base && n++ < 8) base = wfMake(plan[0], plan[1]);
+  wfLang = sl; wfThemes = st;
+  if (!base) { tgLevels[lv] = null; return null; }
+  tgThemes[base.theme] = 1;
+  var t2 = null, k = 0; while (!t2 && k++ < 10) t2 = wfTile(base.rows, base.cols, base.toks);
+  tgLevels[lv] = {theme: base.theme, words: base.words, toks: base.toks, rows: base.rows, cols: base.cols, t: [{letters: base.letters, paths: base.paths}, t2 || {letters: base.letters, paths: base.paths}]};
+  return tgLevels[lv];
+}
+function tgLoad(i) {
+  var T = tgT[i];
+  if (T.lv >= TG_PLAN.length) { tgFinishTeam(i); return; }
+  var L = tgGetLevel(T.lv);
+  if (!L) { T.lv++; tgLoad(i); return; }
+  T.p = {theme: L.theme, words: L.words, toks: L.toks, letters: L.t[i].letters.slice(), paths: L.t[i].paths.map(function (p) { return p.slice(); }), rows: L.rows, cols: L.cols, found: L.words.map(function () { return false; }), owner: L.t[i].letters.map(function () { return -1; })};
+  T.path = []; T.busy = false;
+  document.getElementById('tgTh' + i).textContent = 'Mavzu: ' + L.theme + ' · ' + (T.lv + 1) + '/' + TG_PLAN.length;
+  document.getElementById('tgC' + i).textContent = ''; document.getElementById('tgP' + i).classList.remove('fin');
+  tgHud(i); tgLayout(i); tgDraw(i); tgSlots(i);
+}
+function tgFinishTeam(i) {
+  var T = tgT[i]; T.done = true; T.busy = true; T.p = null;
+  document.getElementById('tgP' + i).classList.add('fin');
+  document.getElementById('tgTh' + i).textContent = 'Hamma darajalar tugadi! 🎉';
+  document.getElementById('tgC' + i).textContent = ''; document.getElementById('tgSl' + i).innerHTML = '';
+  tgCheckEnd();
+}
+function tgCheckEnd() { if (!tgOver && tgT[0].done && tgT[1].done) tgWin(tgPos < 0 ? 0 : tgPos > 0 ? 1 : -1); }
+function tgHud(i) { document.getElementById('tgH' + i).textContent = tgT[i].hints; document.getElementById('tgBH' + i).classList.toggle('dis', tgT[i].hints <= 0 || tgT[i].busy); }
+function tgLayout(i) {
+  var T = tgT[i], p = T.p; if (!p) return;
+  var panel = document.getElementById('tgP' + i), wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight, pw = panel.clientWidth - 18, cs;
+  if (wide) cs = Math.max(40, Math.min(112, Math.floor((window.innerHeight - 430) / p.rows / 1.12), Math.floor(pw / p.cols / 1.12)));
+  else cs = Math.max(34, Math.min(62, Math.floor(pw / p.cols / 1.12)));
+  var gap = Math.round(cs * 0.12); p.cs = cs; p.gap = gap;
+  var W = p.cols * cs + (p.cols - 1) * gap, H = p.rows * cs + (p.rows - 1) * gap, b = document.getElementById('tgB' + i), svg = document.getElementById('tgL' + i);
+  panel.style.setProperty('--cs', cs + 'px'); b.style.width = W + 'px'; b.style.height = H + 'px';
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var h = '', c;
+  for (c = 0; c < p.letters.length; c++) { var r = Math.floor(c / p.cols), q = c % p.cols; h += '<div class="wc' + (p.letters[c].length > 1 ? ' d2' : '') + '" style="left:' + (q * (cs + gap)) + 'px;top:' + (r * (cs + gap)) + 'px">' + wfD(p.letters[c]) + '</div>'; }
+  document.getElementById('tgCe' + i).innerHTML = h;
+}
+function tgCenter(i, c) { var p = tgT[i].p, r = Math.floor(c / p.cols), q = c % p.cols; return [q * (p.cs + p.gap) + p.cs / 2, r * (p.cs + p.gap) + p.cs / 2]; }
+function tgLine(i, path, color) {
+  if (path.length < 2) return '';
+  var d = path.map(function (c, k) { var xy = tgCenter(i, c); return (k ? 'L' : 'M') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1); }).join('');
+  return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (tgT[i].p.cs * 0.34).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function tgDraw(i) {
+  var T = tgT[i], p = T.p; if (!p) return;
+  var cells = document.getElementById('tgCe' + i).children, k, lines = '', pal = TG_COL[i];
+  for (k = 0; k < cells.length; k++) {
+    var o = p.owner[k], el = cells[k];
+    el.classList.toggle('ok', o >= 0); el.classList.toggle('sel', T.path.indexOf(k) >= 0);
+    if (o >= 0) el.style.setProperty('--fc', pal[o % pal.length]); else el.style.removeProperty('--fc');
+  }
+  p.paths.forEach(function (pt, w) { if (p.found[w]) lines += tgLine(i, pt, pal[w % pal.length]); });
+  lines += tgLine(i, T.path, '#ffe08a');
+  document.getElementById('tgL' + i).innerHTML = lines;
+  document.getElementById('tgC' + i).textContent = T.path.map(function (c) { return wfD(p.letters[c]); }).join('');
+}
+function tgSlots(i) {
+  var p = tgT[i].p, pal = TG_COL[i];
+  document.getElementById('tgSl' + i).innerHTML = p.words.map(function (w, k) {
+    var f = p.found[k]; return '<div class="wfw' + (f ? ' f' : '') + '" style="--fc:' + pal[k % pal.length] + '">' + p.toks[k].map(function (t) { return '<i>' + (f ? wfD(t) : '') + '</i>'; }).join('') + '</div>';
+  }).join('');
+}
+function tgCellAt(i, e) {
+  var p = tgT[i].p, r = document.getElementById('tgB' + i).getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c;
+  for (c = 0; c < p.letters.length; c++) { var xy = tgCenter(i, c), dx = x - xy[0], dy = y - xy[1]; if (dx * dx + dy * dy <= Math.pow(p.cs * 0.52, 2)) return c; }
+  return -1;
+}
+function tgMove(i, c) {
+  var T = tgT[i], p = T.p, L = T.path.length;
+  if (c < 0 || p.owner[c] >= 0) return;
+  if (L >= 2 && T.path[L - 2] === c) { T.path.pop(); tgDraw(i); return; }
+  if (T.path.indexOf(c) >= 0) return;
+  if (L === 0 || wfNb(T.path[L - 1], p.rows, p.cols).indexOf(c) >= 0) { T.path.push(c); var f = (i ? 380 : 460) + T.path.length * 50; trTone(f, f, 0.08, 'sine', 0.1); tgDraw(i); }
+}
+function tgEnd(i) {
+  var T = tgT[i]; if (!T.drag) return; T.drag = false;
+  var p = T.p, path = T.path.slice(), str = path.map(function (c) { return p.letters[c]; }).join(''), tok = tgTok;
+  if (path.length < 2) { T.path = []; tgDraw(i); return; }
+  var wi = -1; p.words.forEach(function (w, k) { if (!p.found[k] && p.toks[k].join('') === str) wi = k; });
+  if (wi >= 0) {
+    var free = p.owner.map(function (o) { return o < 0; }); path.forEach(function (c) { free[c] = false; });
+    var rest = []; p.toks.forEach(function (t, k) { if (!p.found[k] && k !== wi) rest.push(t); });
+    if (wfCanSolve(rest, free, p.letters, p.rows, p.cols)) {
+      p.found[wi] = true; path.forEach(function (c) { p.owner[c] = wi; }); p.paths[wi] = path; T.path = []; T.found++;
+      document.getElementById('tgS' + i).textContent = T.found;
+      [523, 659, 784].forEach(function (f, k) { trTone(f * (i ? 0.9 : 1), f * (i ? 0.9 : 1), 0.18, 'triangle', 0.18, k * 0.08); }); hap('success');
+      tgDraw(i); tgSlots(i); document.getElementById('tgC' + i).textContent = '✅ ' + p.words[wi].toUpperCase();
+      tgPull(i);
+      if (!tgOver && p.found.every(Boolean)) {
+        T.busy = true; tgHud(i);
+        setTimeout(function () { if (!tgAlive(tok) || tgOver) return; T.lv++; tgLoad(i); }, 1300);
+      }
+      return;
+    }
+  }
+  trSndWrong(); hap('error');
+  var cells = document.getElementById('tgCe' + i).children; path.forEach(function (c) { cells[c].classList.add('bad'); });
+  setTimeout(function () { if (!tgAlive(tok)) return; path.forEach(function (c) { cells[c].classList.remove('bad'); }); }, 450);
+  T.path = []; tgDraw(i); document.getElementById('tgC' + i).textContent = '❌';
+}
+function tgPull(i) {
+  tgPos = Math.max(-TG_N, Math.min(TG_N, tgPos + (i === 0 ? -1 : 1)));
+  tgStat(); tgPullAnim(i);
+  if (Math.abs(tgPos) >= TG_N) tgWin(tgPos < 0 ? 0 : 1);
+}
+function tgHint(i) {
+  var T = tgT[i]; if (T.busy || T.hints <= 0 || !T.p) return;
+  var p = T.p, un = []; p.found.forEach(function (f, k) { if (!f) un.push(k); }); if (!un.length) return;
+  var k = un[Math.floor(Math.random() * un.length)], el = document.getElementById('tgCe' + i).children[p.paths[k][0]];
+  T.hints--; tgHud(i); spSnd('hint'); el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint');
+}
+function tgSkip(i) { var T = tgT[i]; if (T.busy || tgOver || !T.p) return; T.lv++; tgLoad(i); }
+function tgConfetti() {
+  var sc = document.getElementById('tgCard'), em = ['⭐', '✨', '🎉', '🌟', '🎈'];
+  for (var i = 0; i < 18; i++) {
+    var e = document.createElement('div'); e.className = 'tr-conf'; e.textContent = em[i % em.length];
+    e.style.cssText = 'position:absolute;left:' + (20 + Math.random() * 60) + '%;top:' + (10 + Math.random() * 20) + '%;--dx:' + ((Math.random() - 0.5) * 160) + 'px;--dy:' + (40 + Math.random() * 120) + 'px';
+    sc.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 1300); })(e);
+  }
+}
+function tgWin(i) {
+  if (tgOver) return; tgOver = true; var tok = tgTok;
+  tgT.forEach(function (T, k) { T.busy = true; tgHud(k); });
+  tgConfetti(); spSnd('ok'); hap('success');
+  setTimeout(function () {
+    if (!tgAlive(tok)) return;
+    var ov = document.getElementById('tgOv'), col = i === 0 ? '#60a5fa' : '#f87171';
+    ov.innerHTML = '<div class="rk-ovbox"><div style="font-size:72px">' + (i < 0 ? '🤝' : '🏆') + '</div><div class="rk-ovt" style="margin-top:6px;color:' + (i < 0 ? '#ffd34d' : col) + '">' + (i < 0 ? 'Durang!' : TG_NAME[i] + ' g\'olib!') + '</div>' +
+      '<div style="margin-bottom:6px">' + (i < 0 ? 'Ikkala jamoa ham zo\'r o\'ynadi' : 'Arqonni o\'z tomoniga tortdi 🪢') + '</div>' +
+      '<div style="margin-bottom:16px;font-weight:800">' + TG_NAME[0] + ': ' + tgT[0].found + ' ta so\'z &nbsp;·&nbsp; ' + TG_NAME[1] + ': ' + tgT[1].found + ' ta so\'z</div>' +
+      '<button class="play" onclick="tgStart()">🔁 Yana o\'ynaymiz</button><button class="btn2" style="margin-top:10px" onclick="goHome()">🏠 Bosh sahifa</button></div>';
+    ov.className = 'rk-ov show'; trSndWin();
+  }, 1100);
+}
+function tgBind(i) {
+  var b = document.getElementById('tgB' + i);
+  b.addEventListener('pointerdown', function (e) {
+    var T = tgT[i]; if (!T || T.busy || !T.p || tgOver) return; var c = tgCellAt(i, e); if (c < 0 || T.p.owner[c] >= 0) return;
+    e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} trCtx();
+    T.drag = true; T.path = []; tgMove(i, c);
+  });
+  b.addEventListener('pointermove', function (e) { var T = tgT[i]; if (!T || !T.drag) return; tgMove(i, tgCellAt(i, e)); });
+  b.addEventListener('pointerup', function () { tgEnd(i); }); b.addEventListener('pointercancel', function () { tgEnd(i); });
+}
+function tgInitOnce() {
+  if (tgInit) return; tgInit = true;
+  window.addEventListener('resize', function () { if (document.getElementById('screen-tug').classList.contains('active')) { tgLayout(0); tgLayout(1); tgDraw(0); tgDraw(1); } });
+}
+(function () { var f = window.tgStart; window.tgStart = function () { try { mtCount('tug'); } catch (e) {} return f.apply(this, arguments); }; })();
 </script>
 </body>
 </html>
