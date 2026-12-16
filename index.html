@@ -648,6 +648,21 @@ body.winter .header h1::after{content:' ❄️'}
  .tg-bt button{font-size:min(2.8vh,22px);padding:min(1.2vh,10px) min(2.4vh,22px)}
  .tg-stat{font-size:min(3vh,24px)}
 }
+
+/* ===== YENGIL REJIM: o'yin vaqtida qor yo'q, doskada og'ir effektlar o'chiriladi ===== */
+body.ingame #wsnow{display:none}
+body.ingame .wb{animation:none;opacity:.95}
+body.ingame .wtree i{animation:none}
+body.ingame .wsanta,body.ingame .wtree{filter:none}
+body.board .card,body.board .tcard,body.board .opt,body.board .prompt,body.board .pcard,body.board .back-btn,body.board .contact,body.board .btn2,body.board .bottom-nav,body.board .vtool,body.board .rst,body.board .boardtoggle,
+body.wide .card,body.wide .tcard,body.wide .opt,body.wide .prompt,body.wide .pcard,body.wide .back-btn,body.wide .contact,body.wide .btn2,body.wide .bottom-nav,body.wide .vtool,body.wide .rst,body.wide .boardtoggle{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.board .bottom-nav,body.wide .bottom-nav{background:rgba(22,17,41,.97)}
+body.board .cloud,body.board .ch,body.board .big .ico,body.board .ear,body.board .wave,body.board .blink,body.board .spin,body.board .tr-cl,
+body.wide .cloud,body.wide .ch,body.wide .big .ico,body.wide .ear,body.wide .wave,body.wide .blink,body.wide .spin,body.wide .tr-cl{animation:none}
+body.board .gh,body.board .tbau.drag,body.board .tbau.sel,body.board .vcarrot.drag,body.board .vcarrot.sel,body.board .v,body.board .mascot svg,body.board .ch svg,body.board .sk-p svg,body.board .sk-p.sel svg,body.board .wsanta,body.board .wtree,body.board #spEmoji,
+body.wide .gh,body.wide .tbau.drag,body.wide .tbau.sel,body.wide .vcarrot.drag,body.wide .vcarrot.sel,body.wide .v,body.wide .mascot svg,body.wide .ch svg,body.wide .sk-p svg,body.wide .sk-p.sel svg,body.wide .wsanta,body.wide .wtree,body.wide #spEmoji{filter:none!important}
+body.board .tbau.sel,body.wide .tbau.sel,body.board .vcarrot.sel,body.wide .vcarrot.sel{outline:4px solid #ffb400;outline-offset:2px;border-radius:14px}
+.gh{will-change:translate}
 </style>
 </head>
 <body>
@@ -1252,8 +1267,9 @@ function vegSet(first) {
 
 
 // ---------- Sudrash (ghost): barmoq ostidan qochmaydi ----------
+var DRAG_TR = false; try { DRAG_TR = !!(window.CSS && CSS.supports && CSS.supports('translate', '1px 1px')); } catch (e) {}
 function dragInit(root, itemSel, targetSel, o) {
-  var cur = null, ghost = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, pid = null;
+  var gx0 = 0, gy0 = 0, cur = null, ghost = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, pid = null;
   function block(e) { if (e.cancelable) e.preventDefault(); }
   function end() {
     window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); document.removeEventListener('touchmove', block);
@@ -1265,9 +1281,12 @@ function dragInit(root, itemSel, targetSel, o) {
       moved = true; var r = cur.getBoundingClientRect();
       ghost = cur.cloneNode(true); ghost.classList.remove('sel', 'done'); ghost.classList.add('gh');
       ghost.style.cssText = 'position:fixed;margin:0;z-index:9999;pointer-events:none;transition:none;width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px';
-      ox = sx - r.left; oy = sy - r.top; document.body.appendChild(ghost); cur.classList.add('lift');
+      ox = sx - r.left; oy = sy - r.top; gx0 = r.left; gy0 = r.top; document.body.appendChild(ghost); cur.classList.add('lift');
     }
-    if (moved && ghost) { ghost.style.left = (e.clientX - ox) + 'px'; ghost.style.top = (e.clientY - oy) + 'px'; }
+    if (moved && ghost) {
+      if (DRAG_TR) { ghost.style.translate = (e.clientX - ox - gx0) + 'px ' + (e.clientY - oy - gy0) + 'px'; }
+      else { ghost.style.left = (e.clientX - ox) + 'px'; ghost.style.top = (e.clientY - oy) + 'px'; }
+    }
   }
   function up(e) {
     if (!cur || e.pointerId !== pid) return;
@@ -3033,6 +3052,14 @@ function tgInitOnce() {
   window.addEventListener('resize', function () { if (document.getElementById('screen-tug').classList.contains('active')) { tgLayout(0); tgLayout(1); tgDraw(0); tgDraw(1); } });
 }
 (function () { var f = window.tgStart; window.tgStart = function () { try { mtCount('tug'); } catch (e) {} return f.apply(this, arguments); }; })();
+
+// ---- o'yin ekranlarida qor va og'ir bezaklar o'chadi ----
+var INGAME = {game: 1, g2: 1, rocket: 1, train: 1, spell: 1, words: 1, tug: 1};
+(function () {
+  var f = window.showScreen;
+  window.showScreen = function (id, push) { var r = f.apply(this, arguments); document.body.classList.toggle('ingame', !!INGAME[id]); return r; };
+  var a = document.querySelector('.screen.active'); if (a) document.body.classList.toggle('ingame', !!INGAME[a.id.replace('screen-', '')]);
+})();
 </script>
 </body>
 </html>
